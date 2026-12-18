@@ -1,0 +1,733 @@
+import type { MouseEvent } from "react";
+import DeskObjects from "./DeskObjects";
+import { photoSource, type PhotoId, type PhotoOverrides } from "@/lib/studio";
+
+type Props = {
+  photos: PhotoOverrides;
+  editing: boolean;
+  accepted: boolean;
+  playing: boolean;
+  opening: boolean;
+  onEdit: (id: PhotoId) => void;
+  onOpen: () => void;
+  onInteract: (id: string, e: MouseEvent<SVGGElement>) => void;
+};
+function Mask({ x, y, scale = 1 }: { x: number; y: number; scale?: number }) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(${scale})`}>
+      <path
+        d="M0 4C-33 4-40 23-36 51C-33 78-18 95 0 101C18 95 33 78 36 51C40 23 33 4 0 4"
+        fill="#b74942"
+      />
+      <g stroke="#662f35" fill="none" strokeWidth="1.2">
+        <path d="M0 5V100M-35 26L33 69M35 26L-33 69M-26 12L22 86M26 12L-22 86M-36 45H36M-32 66H32" />
+        <path d="M-34 28Q0 48 34 28M-36 47Q0 67 36 47M-31 69Q0 86 31 69M-21 87Q0 97 21 87" />
+      </g>
+      <path
+        d="M-29 35L-5 48Q-9 70-21 61Q-30 55-29 35M29 35L5 48Q9 70 21 61Q30 55 29 35"
+        fill="#fff1d9"
+        stroke="#312e36"
+        strokeWidth="4"
+      />
+    </g>
+  );
+}
+export default function StudioScene({
+  photos,
+  editing,
+  accepted,
+  playing,
+  opening,
+  onEdit,
+  onOpen,
+  onInteract,
+}: Props) {
+  const editable = (id: PhotoId) => ({
+    role: "button" as const,
+    tabIndex: editing || accepted ? 0 : -1,
+    "aria-label": `${editing ? "Change" : "Touch"} ${id === "window" ? "window image" : id + " image"}`,
+    className: editing ? "editable-image is-editing" : "editable-image",
+    onClick: (e: MouseEvent<SVGGElement>) => {
+      if (editing) {
+        e.stopPropagation();
+        onEdit(id);
+      } else if (accepted) {
+        onInteract("picture", e);
+      }
+    },
+    onKeyDown: (e: React.KeyboardEvent<SVGGElement>) => {
+      if (e.key === "Enter" || e.key === " ") {
+        if (editing) {
+          e.preventDefault();
+          onEdit(id);
+        } else if (accepted) {
+          e.preventDefault();
+          onInteract("picture", e as unknown as MouseEvent<SVGGElement>);
+        }
+      }
+    },
+  });
+  const posterImage = (
+    id: PhotoId,
+    x: number,
+    y: number,
+    w: number,
+    h: number
+  ) => {
+    const src = photoSource(id, photos);
+    return src ? (
+      <image
+        href={src}
+        x={x}
+        y={y}
+        width={w}
+        height={h}
+        preserveAspectRatio="xMidYMid slice"
+      />
+    ) : null;
+  };
+  return (
+    <svg
+      className="studio-svg"
+      viewBox="0 0 1200 740"
+      aria-label="A warm art studio with small hanging Polaroids, posters, a Stone Mountain window and a wooden desk full of little details"
+      role="group"
+    >
+      <defs>
+        <linearGradient id="wall" x2="1" y2="1">
+          <stop stopColor="#ede4d4" />
+          <stop offset=".6" stopColor="#f1e5d6" />
+          <stop offset="1" stopColor="#e3ccba" />
+        </linearGradient>
+        <linearGradient id="wood" x2="0" y2="1">
+          <stop stopColor="#bc8862" />
+          <stop offset="1" stopColor="#d2a37c" />
+        </linearGradient>
+        <linearGradient id="deskfront" x2="0" y2="1">
+          <stop stopColor="#a67453" />
+          <stop offset="1" stopColor="#855b43" />
+        </linearGradient>
+        <linearGradient id="sunset" x2="0" y2="1">
+          <stop stopColor="#c6c4cb" />
+          <stop offset=".5" stopColor="#edb89a" />
+          <stop offset="1" stopColor="#8e9d85" />
+        </linearGradient>
+        <linearGradient id="envelope" x2=".3" y2="1">
+          <stop stopColor="#a95855" />
+          <stop offset="1" stopColor="#793d45" />
+        </linearGradient>
+        <radialGradient id="warmglow">
+          <stop stopColor="#ffe7b5" stopOpacity=".42" />
+          <stop offset="1" stopColor="#ffe7b5" stopOpacity="0" />
+        </radialGradient>
+        <pattern
+          id="grain"
+          width="320"
+          height="34"
+          patternUnits="userSpaceOnUse"
+        >
+          <path
+            d="M0 12C70 4 120 23 210 11S300 9 320 11M20 28C120 18 195 34 280 25"
+            stroke="#795238"
+            strokeWidth=".65"
+            opacity=".16"
+            fill="none"
+          />
+        </pattern>
+        <pattern
+          id="walltexture"
+          width="7"
+          height="7"
+          patternUnits="userSpaceOnUse"
+        >
+          <circle cx="1" cy="3" r=".45" fill="#967d68" opacity=".12" />
+        </pattern>
+        <filter id="paper-shadow" x="-30%" y="-20%" width="170%" height="170%">
+          <feDropShadow
+            dx="2"
+            dy="5"
+            stdDeviation="4"
+            floodColor="#684f43"
+            floodOpacity=".15"
+          />
+        </filter>
+        <filter id="desk-shadow">
+          <feDropShadow
+            dx="0"
+            dy="9"
+            stdDeviation="9"
+            floodColor="#49392c"
+            floodOpacity=".23"
+          />
+        </filter>
+        <clipPath id="window-clip">
+          <rect x="835" y="99" width="255" height="319" rx="72" />
+        </clipPath>
+        <clipPath id="dahlia-clip">
+          <rect x="288" y="187" width="100" height="123" rx="1" />
+        </clipPath>
+      </defs>
+      <rect width="1200" height="740" fill="url(#wall)" />
+      <rect width="1200" height="740" fill="url(#walltexture)" />
+      <path d="M0 479H1200V740H0Z" fill="#c2a88e" opacity=".32" />
+      <path d="M0 482H1200" stroke="#c6b29a" strokeWidth="5" />
+      <ellipse cx="1005" cy="475" rx="300" ry="260" fill="url(#warmglow)" />
+      <g className="fairy-lights">
+        <path
+          d="M-15 24Q300 154 607 58Q870-8 1215 68"
+          fill="none"
+          stroke="#9e8a6a"
+          strokeWidth="1.5"
+        />
+        {[
+          45, 119, 195, 275, 355, 437, 518, 601, 685, 772, 861, 949, 1040, 1128,
+        ].map((x, i) => {
+          const y =
+            x < 600
+              ? 34 + Math.sin((x / 600) * Math.PI) * 47
+              : 55 - Math.sin(((x - 600) / 600) * Math.PI) * 18;
+          return (
+            <g key={x}>
+              <path d={`M${x} ${y}v14`} stroke="#a28b65" strokeWidth="1.2" />
+              <circle cx={x} cy={y + 16} r="11" fill="#ffefbd" opacity=".18" />
+              <ellipse
+                cx={x}
+                cy={y + 17}
+                rx="3.8"
+                ry="5.4"
+                fill={i % 3 === 0 ? "#fff2c1" : "#ffefc6"}
+              />
+            </g>
+          );
+        })}
+      </g>
+      <g filter="url(#paper-shadow)">
+        <g transform="rotate(-5 197 225)" {...editable("spiderman")}>
+          <rect
+            x="124"
+            y="123"
+            width="143"
+            height="197"
+            rx="3"
+            fill="#f8efda"
+          />
+          <rect x="133" y="132" width="125" height="155" fill="#375b63" />
+          {photoSource("spiderman", photos) ? (
+            posterImage("spiderman", 133, 132, 125, 155)
+          ) : (
+            <>
+              <path
+                d="M133 202L258 155M133 268L258 221M164 132V287M223 132V287"
+                stroke="#8ba49b"
+                strokeWidth=".8"
+                opacity=".5"
+              />
+              <circle cx="194" cy="209" r="49" fill="#efd2a2" />
+              <Mask x={195} y={164} scale={0.85} />
+              <path d="M140 276Q194 239 250 276V287H140Z" fill="#9b4540" />
+            </>
+          )}
+          <text
+            x="195"
+            y="305"
+            textAnchor="middle"
+            fill="#4c514a"
+            fontSize="11"
+            fontFamily="DM Sans"
+            fontWeight="700"
+            letterSpacing="2"
+          >
+            AMAZING YOU.
+          </text>
+          <path d="M176 118h39v13h-39z" fill="#d8c2a0" opacity=".8" />
+          {editing && <circle cx="246" cy="140" r="11" fill="#793d44" />}
+          {editing && (
+            <text
+              x="246"
+              y="145"
+              textAnchor="middle"
+              fill="white"
+              fontSize="16"
+            >
+              +
+            </text>
+          )}
+        </g>
+        <g transform="rotate(4 338 260)" {...editable("dahlia")}>
+          <rect
+            x="279"
+            y="177"
+            width="118"
+            height="167"
+            fill="#fff7e9"
+            rx="2"
+          />
+          <g clipPath="url(#dahlia-clip)">
+            {posterImage("dahlia", 288, 187, 100, 123)}
+          </g>
+          <text
+            x="338"
+            y="329"
+            fill="#705d55"
+            textAnchor="middle"
+            fontFamily="Cormorant Garamond"
+            fontSize="15"
+            letterSpacing="1.5"
+          >
+            dahlia
+          </text>
+          <path d="M316 173h35v12h-35z" fill="#d8c2a0" opacity=".8" />
+        </g>
+        <g transform="rotate(-3 210 399)" {...editable("verse")}>
+          <rect
+            x="153"
+            y="349"
+            width="116"
+            height="123"
+            fill="#fff5df"
+            rx="2"
+          />
+          <rect x="160" y="356" width="102" height="107" fill="#783c4c" />
+          {photoSource("verse", photos) ? (
+            posterImage("verse", 160, 356, 102, 107)
+          ) : (
+            <>
+              <circle
+                cx="211"
+                cy="399"
+                r="34"
+                fill="none"
+                stroke="#d99871"
+                strokeWidth="2"
+              />
+              <circle
+                cx="211"
+                cy="399"
+                r="26"
+                fill="none"
+                stroke="#d99871"
+                strokeWidth=".6"
+              />
+              <path
+                d="M176 436L201 389 216 423 245 370"
+                fill="none"
+                stroke="#c6a5a1"
+                strokeWidth="3"
+              />
+              <text
+                x="211"
+                y="378"
+                textAnchor="middle"
+                fontSize="8"
+                fill="#f5d9ba"
+                letterSpacing="1.7"
+              >
+                IN EVERY
+              </text>
+              <text
+                x="211"
+                y="448"
+                textAnchor="middle"
+                fontSize="10"
+                fontWeight="700"
+                fill="#f5d9ba"
+                letterSpacing="2"
+              >
+                UNIVERSE
+              </text>
+            </>
+          )}
+          <path d="M193 344h31v12h-31z" fill="#c9ba9b" opacity=".85" />
+        </g>
+        <g transform="rotate(3 706 161)" {...editable("print")}>
+          <rect x="651" y="115" width="115" height="96" rx="3" fill="#9c7850" />
+          <rect x="656" y="120" width="105" height="86" rx="1" fill="#f9eedb" />
+          {photoSource("print", photos) ? (
+            posterImage("print", 659, 123, 99, 80)
+          ) : (
+            <>
+              <path
+                d="M670 134H746V190H670Z"
+                fill="none"
+                stroke="#c6ad7d"
+                strokeWidth=".7"
+              />
+              <text
+                x="709"
+                y="166"
+                textAnchor="middle"
+                fontSize="23"
+                fill="#77694f"
+                fontFamily="serif"
+                lang="ar"
+              >
+                ما شاء الله
+              </text>
+              <text
+                x="709"
+                y="185"
+                textAnchor="middle"
+                fontSize="5.5"
+                letterSpacing="1.7"
+                fill="#97866b"
+              >
+                WHAT ALLAH HAS WILLED
+              </text>
+            </>
+          )}
+        </g>
+      </g>
+      <g className="photo-line">
+        <circle cx="402" cy="191" r="3" fill="#9b805e" />
+        <circle cx="790" cy="197" r="3" fill="#9b805e" />
+        <path
+          d="M402 191Q589 290 790 197"
+          fill="none"
+          stroke="#806e51"
+          strokeWidth="1.6"
+        />
+        {(
+          [
+            { id: "photo1", x: 445, y: 212, r: -9, label: "little moments" },
+            { id: "photo2", x: 555, y: 234, r: 5, label: "soft things" },
+            { id: "photo3", x: 667, y: 227, r: -5, label: "you & me" },
+          ] as const
+        ).map(p => (
+          <g
+            key={p.id}
+            transform={`rotate(${p.r} ${p.x + 30} ${p.y})`}
+            {...editable(p.id)}
+          >
+            <g filter="url(#paper-shadow)">
+              <rect
+                x={p.x}
+                y={p.y}
+                width="62"
+                height="78"
+                rx="1"
+                fill="#fffaf0"
+              />
+              <image
+                href={photoSource(p.id, photos)}
+                x={p.x + 5}
+                y={p.y + 5}
+                width="52"
+                height="51"
+                preserveAspectRatio="xMidYMid slice"
+              />
+              <text
+                x={p.x + 31}
+                y={p.y + 70}
+                textAnchor="middle"
+                fontFamily="Caveat"
+                fontSize="10"
+                fill="#867262"
+              >
+                {p.label}
+              </text>
+            </g>
+            <rect
+              x={p.x + 27}
+              y={p.y - 9}
+              width="6"
+              height="20"
+              rx="1.8"
+              fill="#be9266"
+            />
+            <path
+              d={`M${p.x + 30} ${p.y - 7}v16`}
+              stroke="#e3bb87"
+              strokeWidth="1"
+            />
+            <rect
+              x={p.x + 26}
+              y={p.y - 1}
+              width="8"
+              height="2"
+              rx="1"
+              fill="#947758"
+            />
+            {editing && (
+              <>
+                <circle cx={p.x + 56} cy={p.y + 4} r="10" fill="#793d44" />
+                <text
+                  x={p.x + 56}
+                  y={p.y + 9}
+                  fill="white"
+                  fontSize="16"
+                  textAnchor="middle"
+                >
+                  +
+                </text>
+              </>
+            )}
+          </g>
+        ))}
+      </g>
+      <g className="window-frame" filter="url(#paper-shadow)">
+        <rect x="822" y="86" width="281" height="345" rx="81" fill="#b29879" />
+        <rect x="828" y="91" width="269" height="333" rx="76" fill="#f7efd9" />
+        <g {...editable("window")}>
+          <rect
+            x="835"
+            y="99"
+            width="255"
+            height="319"
+            rx="72"
+            fill="url(#sunset)"
+          />
+          <g clipPath="url(#window-clip)">
+            {posterImage("window", 835, 99, 255, 319)}
+            <rect
+              x="835"
+              y="99"
+              width="255"
+              height="319"
+              fill="#d99775"
+              opacity=".13"
+            />
+            <path
+              d="M832 106L1094 361V407L831 158Z"
+              fill="white"
+              opacity=".075"
+            />
+          </g>
+          <path
+            d="M962 100V416M835 259H1090"
+            stroke="#f3e6cf"
+            strokeWidth="9"
+          />
+          <path
+            d="M958 100V416M835 255H1090"
+            stroke="#a48b6c"
+            strokeWidth="1"
+            opacity=".5"
+          />
+        </g>
+        <rect x="810" y="422" width="305" height="15" rx="6" fill="#e9dac0" />
+        <path
+          d="M829 104Q814 252 799 421H837Q857 270 850 104Z"
+          fill="#c4968a"
+        />
+        <path
+          d="M1096 104Q1111 252 1126 421H1088Q1069 270 1076 104Z"
+          fill="#c4968a"
+        />
+        <path
+          d="M836 111Q829 268 817 411M1090 111Q1093 268 1109 411"
+          fill="none"
+          stroke="#ab8076"
+          strokeWidth="3"
+          opacity=".45"
+        />
+        <path
+          d="M805 99H1120"
+          stroke="#a88b67"
+          strokeWidth="5"
+          strokeLinecap="round"
+        />
+        <circle cx="800" cy="99" r="5" fill="#a88b67" />
+        <circle cx="1125" cy="99" r="5" fill="#a88b67" />
+      </g>
+      <g
+        className="wall-doodles"
+        fill="none"
+        stroke="#a89376"
+        strokeWidth="1.2"
+      >
+        <path d="M394 369Q405 354 415 369Q420 380 405 387Q389 379 394 369Z" />
+        <path d="M740 351l3 8 9 2-9 3-3 9-2-9-9-3 9-2zM325 125v13M319 131h12" />
+        <path d="M567 355Q579 362 590 352" strokeLinecap="round" />
+      </g>
+      <text
+        x="582"
+        y="371"
+        textAnchor="middle"
+        fontFamily="Caveat"
+        fontSize="18"
+        fill="#9b7d6c"
+        transform="rotate(-4 582 371)"
+      >
+        our little corner of the universe
+      </text>
+      <g filter="url(#desk-shadow)">
+        <path
+          d="M109 510H1090L1163 622Q1168 635 1151 636H46Q32 636 38 621Z"
+          fill="url(#wood)"
+        />
+        <path d="M109 510H1090L1163 622H38Z" fill="url(#grain)" />
+        <path d="M38 623Q599 636 1164 623V641Q599 653 38 639Z" fill="#a67450" />
+        <path
+          d="M42 626Q600 637 1160 626"
+          fill="none"
+          stroke="#e5b58a"
+          strokeWidth="2"
+        />
+        <path d="M76 643H1123V740H76Z" fill="url(#deskfront)" />
+        <path
+          d="M106 740V651H343V740M878 740V651H1090V740"
+          fill="#936344"
+          stroke="#795438"
+          strokeWidth="2"
+        />
+        <rect
+          x="120"
+          y="658"
+          width="210"
+          height="58"
+          rx="4"
+          fill="#aa7855"
+          stroke="#855d41"
+        />
+        <rect
+          x="892"
+          y="658"
+          width="184"
+          height="58"
+          rx="4"
+          fill="#aa7855"
+          stroke="#855d41"
+        />
+        <path
+          d="M198 683h52M956 683h52"
+          stroke="#765639"
+          strokeWidth="7"
+          strokeLinecap="round"
+        />
+        <path
+          d="M198 681h52M956 681h52"
+          stroke="#d3b17b"
+          strokeWidth="4"
+          strokeLinecap="round"
+        />
+        <path d="M343 651H878V740H343Z" fill="#8c634b" />
+        <path d="M358 665H860V740H358Z" fill="#b3977e" />
+        <path d="M98 509H1094" stroke="#e2b18b" strokeWidth="2" />
+      </g>
+      <path
+        d="M322 539Q320 532 331 532H891Q902 532 905 540L952 613Q956 620 944 620H270Q259 620 265 610Z"
+        fill="#666b72"
+        opacity=".18"
+        transform="translate(0 5)"
+      />
+      <path
+        d="M322 535Q320 530 331 530H891Q902 530 905 538L952 609Q956 616 944 616H270Q259 616 265 606Z"
+        fill="#8d8a97"
+      />
+      <path
+        d="M331 536H890L939 609H276Z"
+        fill="none"
+        stroke="#b8b2bd"
+        strokeWidth="1"
+        strokeDasharray="3 3"
+      />
+      <DeskObjects
+        onInteract={onInteract}
+        accepted={accepted}
+        playing={playing}
+      />
+      <g
+        className={`desk-envelope ${accepted ? "accepted" : ""} ${opening ? "opening" : ""}`}
+        role="button"
+        tabIndex={0}
+        aria-label={
+          accepted ? "Read our letter again" : "Open your letter, Hafsa"
+        }
+        onClick={onOpen}
+        onKeyDown={e => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            onOpen();
+          }
+        }}
+      >
+        <ellipse
+          cx="554"
+          cy="552"
+          rx="85"
+          ry="11"
+          fill="#49363d"
+          opacity=".16"
+        />
+        <g transform="rotate(-6 550 516)">
+          <rect
+            x="479"
+            y="473"
+            width="151"
+            height="88"
+            rx="6"
+            fill="url(#envelope)"
+          />
+          <path
+            d="M479 477L554 530 630 477V551Q630 561 621 561H488Q479 561 479 551Z"
+            fill="#8f454a"
+          />
+          <path
+            d="M479 557L532 515M630 557L576 515"
+            fill="none"
+            stroke="#be7270"
+            strokeWidth="1"
+            opacity=".55"
+          />
+          <path
+            d="M480 477L550 526Q555 530 560 526L629 477"
+            fill="#b7645c"
+            stroke="#c47a70"
+            strokeWidth="1"
+          />
+          <path
+            d="M486 483L546 524M498 480L550 520M617 483L564 521"
+            stroke="#743e49"
+            opacity=".35"
+            fill="none"
+          />
+          <circle
+            cx="555"
+            cy="519"
+            r="15"
+            fill="#713344"
+            stroke="#c38175"
+            strokeWidth="1.5"
+          />
+          <path
+            d="M555 525C542 517 548 509 555 515C562 509 568 517 555 525Z"
+            fill="#ead4b9"
+          />
+          <path d="M489 547h25" stroke="#cd9084" strokeWidth="1" />
+          <text
+            x="617"
+            y="551"
+            textAnchor="end"
+            fontFamily="Caveat"
+            fontSize="13"
+            fill="#efd4be"
+          >
+            for Hafsa
+          </text>
+        </g>
+      </g>
+      {!accepted && (
+        <g className="envelope-invitation" pointerEvents="none">
+          <text
+            x="541"
+            y="424"
+            textAnchor="middle"
+            fontFamily="Caveat"
+            fontSize="24"
+            fill="#79534b"
+            transform="rotate(-4 541 424)"
+          >
+            psst… this one's for you
+          </text>
+          <path
+            d="M602 431Q629 454 604 471M604 471l2-10M604 471l10-3"
+            fill="none"
+            stroke="#99735c"
+            strokeWidth="1.4"
+            strokeLinecap="round"
+          />
+        </g>
+      )}
+    </svg>
+  );
+}
