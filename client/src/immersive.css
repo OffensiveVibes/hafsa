@@ -1,0 +1,212 @@
+:root {
+  color-scheme: dark;
+  --background: #1c1b23;
+  --foreground: #e9dbca;
+  --primary: #b67f82;
+  --primary-foreground: #fff5e9;
+  --border: #4b3f45;
+  --ring: #d5aaa0;
+  --muted: #302a32;
+  --muted-foreground: #b49f98;
+  --popover: #28242d;
+  --cream: #1c1b23;
+  --ink: #e9dbca;
+  --wine: #ce9a96;
+  --line: #473c42;
+}
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: #1c1b23;
+}
+.immersive-world {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  background: #25242c;
+  isolation: isolate;
+}
+.immersive-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse at 72% 47%,
+    #463331 0%,
+    #29252e 45%,
+    #25242c 80%
+  );
+}
+.immersive-world .scene-scroll {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.immersive-world .scene-scroll::-webkit-scrollbar {
+  display: none;
+}
+.immersive-world .scene-canvas,
+.immersive-world.editing-world .scene-canvas {
+  width: max(100vw, calc(100dvh * 1200 / 740));
+  min-width: 0;
+  height: auto;
+  aspect-ratio: 1200 / 740;
+  flex: none;
+}
+.immersive-world .studio-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: saturate(0.84) brightness(0.86);
+}
+.immersive-world .fit-room {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.immersive-world .fit-room .scene-canvas,
+.immersive-world.editing-world .fit-room .scene-canvas {
+  width: min(100vw, calc(100dvh * 1200 / 740));
+  min-width: 0;
+}
+.scene-vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 45%,
+    transparent 27%,
+    rgba(8, 8, 17, 0.06) 45%,
+    rgba(6, 7, 15, 0.29) 72%,
+    rgba(3, 4, 10, 0.83) 100%
+  );
+  box-shadow: inset 0 0 9vw 1vw rgba(3, 4, 10, 0.26);
+}
+.scene-controls {
+  position: fixed;
+  top: max(18px, env(safe-area-inset-top));
+  right: max(20px, env(safe-area-inset-right));
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px;
+  border: 1px solid #c9a78d1c;
+  border-radius: 30px;
+  background: #19182061;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 3px 20px #08070b20;
+  opacity: 0.7;
+  transition: opacity 0.25s;
+}
+.scene-controls:hover,
+.scene-controls:focus-within {
+  opacity: 1;
+}
+.scene-control {
+  width: 39px;
+  height: 39px;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #ddc5ad;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.scene-control:hover,
+.scene-control.active,
+.scene-control.is-playing {
+  background: #bc968128;
+  border-color: #d6ac8f26;
+  color: #fff0d9;
+}
+.scene-control:focus-visible {
+  outline: 2px solid #d9b9a2;
+  outline-offset: 3px;
+}
+.immersive-world .edit-room-hint {
+  position: fixed;
+  top: max(24px, env(safe-area-inset-top));
+  z-index: 21;
+  background: #29232be8;
+  color: #e3c6b0;
+  border: 1px solid #b58d7533;
+  box-shadow: 0 3px 18px #0e0b1426;
+  backdrop-filter: blur(10px);
+}
+.scene-pan-hint {
+  display: none;
+  position: fixed;
+  z-index: 10;
+  bottom: max(19px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  color: #dfc8b4;
+  text-shadow: 0 1px 8px #000;
+  opacity: 0.64;
+  font-size: 9px;
+  letter-spacing: 0.6px;
+  align-items: center;
+  gap: 9px;
+  pointer-events: none;
+}
+.immersive-world .fairy-lights ellipse {
+  filter: drop-shadow(0 0 4px #ffd18e);
+}
+.immersive-world .envelope-invitation text {
+  fill: #dfbaa0;
+}
+.immersive-world .envelope-invitation path {
+  stroke: #d4ad8f;
+}
+.immersive-world .wall-doodles {
+  stroke: #ab8982;
+  opacity: 0.7;
+}
+.immersive-world .editable-image.is-editing {
+  filter: drop-shadow(0 0 5px #e0ad90);
+}
+.immersive-world .editable-image.is-editing:hover {
+  filter: drop-shadow(0 0 9px #f2c0a2);
+}
+@media (max-aspect-ratio: 1/1) {
+  .scene-pan-hint {
+    display: flex;
+  }
+}
+@media (max-width: 700px) {
+  .scene-controls {
+    top: max(13px, env(safe-area-inset-top));
+    right: max(12px, env(safe-area-inset-right));
+    gap: 2px;
+    padding: 3px;
+  }
+  .scene-control {
+    width: 38px;
+    height: 38px;
+  }
+  .immersive-world .edit-room-hint {
+    top: 73px;
+    max-width: calc(100vw - 28px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene-controls {
+    transition: none;
+  }
+}

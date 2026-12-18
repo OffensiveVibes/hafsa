@@ -131,10 +131,17 @@ export default function Home() {
     if (audio.current) audio.current.muted = muted;
   }, [muted]);
   useEffect(() => {
-    if (sceneScroll.current && window.innerWidth < 700 && !fit)
-      sceneScroll.current.scrollLeft =
-        (sceneScroll.current.scrollWidth - sceneScroll.current.clientWidth) / 2;
-  }, [fit, editing]);
+    const viewport = sceneScroll.current;
+    if (!viewport) return;
+    const centerRoom = () => {
+      viewport.scrollLeft = (viewport.scrollWidth - viewport.clientWidth) / 2;
+      viewport.scrollTop = (viewport.scrollHeight - viewport.clientHeight) / 2;
+    };
+    centerRoom();
+    const observer = new ResizeObserver(centerRoom);
+    observer.observe(viewport);
+    return () => observer.disconnect();
+  }, [fit]);
   const ding = useCallback(() => {
     if (muted) return;
     try {
@@ -297,149 +304,78 @@ export default function Home() {
     }
   };
   return (
-    <div className={`world-page ${editing ? "editing-world" : ""}`}>
-      <header className="site-header">
-        <a className="wordmark" href="/" aria-label="For Hafsa home">
-          <span className="brand-mark">
-            <Heart size={23} strokeWidth={1.5} />
-            <span />
-          </span>
-          <span>
-            for hafsa<span className="wordmark-dot">.</span>
-          </span>
-        </a>
-        <div className="header-center">A SMALL PLACE. A VERY BIG FEELING.</div>
-        <div className="header-actions">
-          <button
-            className="icon-button sound-toggle"
-            onClick={() => setMuted(m => !m)}
-            aria-label={muted ? "Unmute sounds" : "Mute sounds"}
-            title={muted ? "Unmute sounds" : "Mute sounds"}
-          >
-            {muted ? <VolumeX size={18} /> : <Volume2 size={18} />}
-          </button>
-          <span className="header-divider" />
-          <button
-            className={`customize-button ${editing ? "active" : ""}`}
-            onClick={() => setEditing(!editing)}
-          >
-            <Camera size={15} />
-            <span>{editing ? "Editing photos" : "Customize photos"}</span>
-          </button>
+    <div
+      className={`world-page immersive-world ${editing ? "editing-world" : ""}`}
+    >
+      <main className="immersive-stage" aria-label="Hafsa’s studio after dark">
+        <div
+          className={`scene-scroll ${fit ? "fit-room" : ""}`}
+          ref={sceneScroll}
+        >
+          <div className="scene-canvas">
+            <StudioScene
+              photos={photos}
+              editing={editing}
+              accepted={answer === "accepted"}
+              playing={playing}
+              opening={opening}
+              onEdit={choosePhoto}
+              onOpen={openLetter}
+              onInteract={handleObject}
+            />
+          </div>
         </div>
-      </header>
-      <main className="world-main">
-        <section className="intro">
-          <div className="eyebrow">
-            <span className="tiny-spark">✦</span> SOMETHING I MADE, JUST FOR YOU
+        <div className="scene-vignette" aria-hidden="true" />
+        {editing && (
+          <div className="edit-room-hint">
+            <Camera size={13} /> Tap a picture to make it yours
           </div>
-          <h1>
-            A little world,
-            <br className="mobile-break" /> <em>just for you, Hafsa.</em>
-          </h1>
-          <p>Some things are better in a letter. This is one of them.</p>
-        </section>
-        <section className="room-wrap" aria-label="Our little studio">
-          <div className="room-topline">
-            <span>
-              <span className="room-dot" /> OUR LITTLE STUDIO
-            </span>
-            <span className="room-location">
-              STONE MOUNTAIN, GEORGIA <span className="location-star">✧</span>
-            </span>
+        )}
+        {!fit && (
+          <div className="scene-pan-hint">
+            <MoveHorizontal size={13} /> Swipe to look around
           </div>
-          {editing && (
-            <div className="edit-room-hint">
-              <Camera size={13} /> Tap a picture to make it yours
-            </div>
-          )}
-          <div
-            className={`scene-scroll ${fit ? "fit-room" : ""}`}
-            ref={sceneScroll}
-          >
-            <div className="scene-canvas">
-              <StudioScene
-                photos={photos}
-                editing={editing}
-                accepted={answer === "accepted"}
-                playing={playing}
-                opening={opening}
-                onEdit={choosePhoto}
-                onOpen={openLetter}
-                onInteract={handleObject}
-              />
-            </div>
-          </div>
-          <div className="room-bottomline">
-            <span className="interaction-hint">
-              {editing ? (
-                <>
-                  <Camera size={13} /> Little memories, made personal.
-                </>
-              ) : answer === "accepted" ? (
-                <>
-                  <Heart size={13} /> Our little world is yours to explore. Tap
-                  anything.
-                </>
-              ) : (
-                <>
-                  <Heart size={13} /> Click the heart-sealed envelope. It’s got
-                  your name on it.
-                </>
-              )}
-            </span>
-            <button
-              className="fit-button"
-              onClick={() => setFit(!fit)}
-              aria-label={fit ? "Explore larger room" : "Fit entire room"}
-            >
-              <Expand size={14} />
-              <span>{fit ? "Explore room" : "Fit room"}</span>
-            </button>
-            <span className="desktop-room-note">
-              made with a little courage & a lot of heart
-            </span>
-          </div>
-        </section>
-        <div className="below-room">
-          <div className="day-counter">
-            <span className="day-number">{days}</span>
-            <div>
-              <span>days since you wandered into my life.</span>
-              <span className="day-caption">
-                AND SOMEHOW, YOU KEEP MAKING IT SWEETER.
-              </span>
-            </div>
-          </div>
-          <button
-            className="soundtrack-button"
-            onClick={() => {
-              ding();
-              setMusicOpen(true);
-            }}
-          >
-            <span className={`music-disc ${playing ? "spinning" : ""}`}>
-              <Music2 size={15} />
-            </span>
-            <span>
-              <strong>A soundtrack for us</strong>
-              <small>
-                {playing
-                  ? "Your audio is playing"
-                  : "Kiss Me · a little blue MP3"}
-              </small>
-            </span>
-            <ArrowUpRight size={16} />
-          </button>
-        </div>
-        <footer className="site-footer">
-          <span>yours, in every universe.</span>
-          <span className="footer-heart">
-            <span /> <Heart size={12} /> <span />
-          </span>
-          <span>OCTOBER 6, 2026 — ALWAYS</span>
-        </footer>
+        )}
       </main>
+      <nav className="scene-controls" aria-label="Studio controls">
+        <button
+          className="scene-control"
+          onClick={() => setMuted(m => !m)}
+          aria-label={muted ? "Unmute sounds" : "Mute sounds"}
+          title={muted ? "Unmute sounds" : "Mute sounds"}
+        >
+          {muted ? <VolumeX size={17} /> : <Volume2 size={17} />}
+        </button>
+        <button
+          className={`scene-control ${playing ? "is-playing" : ""}`}
+          onClick={() => {
+            ding();
+            setMusicOpen(true);
+          }}
+          aria-label="Open music controls"
+          title="Our soundtrack"
+        >
+          <Music2 size={17} />
+        </button>
+        <button
+          className={`scene-control ${editing ? "active" : ""}`}
+          onClick={() => setEditing(!editing)}
+          aria-label="Customize photos"
+          title="Customize photos"
+          aria-pressed={editing}
+        >
+          <Camera size={17} />
+        </button>
+        <button
+          className="scene-control"
+          onClick={() => setFit(!fit)}
+          aria-label={fit ? "Explore larger room" : "Fit entire room"}
+          title={fit ? "Explore room" : "See the whole room"}
+          aria-pressed={fit}
+        >
+          <Expand size={17} />
+        </button>
+      </nav>
       {editing && (
         <PhotoEditor
           photos={photos}

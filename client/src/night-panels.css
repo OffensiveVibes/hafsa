@@ -1,0 +1,291 @@
+/* Dark-panel overrides: imported after index.css; scene and page layout stay untouched. */
+.photo-editor {
+  color: #e9dbca;
+  background: #22212a;
+  border-left-color: #51434b;
+  box-shadow: -8px 0 40px #09080d55;
+}
+
+.editor-head {
+  border-bottom-color: #51434b;
+}
+
+.editor-head .eyebrow {
+  color: #c4948f;
+}
+
+.editor-head h2 {
+  color: #f0e4d7;
+}
+
+.editor-head h2 em {
+  color: #d7a5a0;
+}
+
+.editor-head p {
+  color: #c1b2a7;
+}
+
+.editor-scroll h3 {
+  color: #d6b9a3;
+}
+
+.editor-scroll h3 > span {
+  color: #dfcdbb;
+  border-color: #65545a;
+  background: #2b2730;
+}
+
+.photo-preview {
+  border-color: #51434b;
+  box-shadow: 0 2px 8px #09080d55;
+}
+
+.photo-preview.print > span:not(.preview-upload) {
+  color: #f0e2cb;
+}
+
+.preview-upload {
+  background: #17151dcc;
+  color: #fff4e8;
+}
+
+.photo-details > strong {
+  color: #eee2d5;
+}
+
+.photo-details > span {
+  color: #c4b3a7;
+}
+
+.text-button {
+  color: #e0a9a3;
+}
+
+.text-button:hover {
+  color: #f0c1b8;
+}
+
+.photo-editor .icon-button {
+  color: #dbc9bb;
+}
+
+.photo-editor .icon-button:hover {
+  color: #f2d2c6;
+  background: #40343d;
+}
+
+.editor-bottom {
+  background: #2b2730;
+  border-top-color: #51434b;
+}
+
+.editor-bottom > p {
+  color: #c8b9ad;
+}
+
+.editor-bottom > p svg {
+  color: #d6aaa1;
+}
+
+.primary-button {
+  color: #fff3e8;
+  background: #8e575d;
+  border-color: #a16c70;
+}
+
+.primary-button:hover {
+  color: #fff7ee;
+  background: #78474e;
+  border-color: #bd8584;
+}
+
+.secondary-button {
+  color: #e3d3c4;
+  background: #302b34;
+  border-color: #69575c;
+}
+
+.secondary-button:hover {
+  color: #fff0e3;
+  background: #40343d;
+  border-color: #967077;
+}
+
+.dialog-backdrop {
+  background: #111018cc;
+}
+
+.studio-dialog {
+  color: #e9dbca;
+  background: #2b2730;
+  border: 1px solid #51434b;
+  box-shadow: 0 25px 90px #08070c99;
+}
+
+.dialog-close {
+  color: #e1cfc0;
+  background: #403740;
+  border: 1px solid #69575c;
+}
+
+.dialog-close:hover {
+  color: #fff2e7;
+  background: #55434a;
+}
+
+.letter-modal .studio-dialog {
+  background: #2b2730;
+}
+
+.letter-paper {
+  color: #e9dbca;
+  background-color: #2b2730;
+  background-image: radial-gradient(#e5c9a70c 0.7px, transparent 0.7px);
+  scrollbar-color: #78626a transparent;
+}
+
+.letter-eyebrow {
+  color: #cfaaa0;
+}
+
+.letter-eyebrow > span {
+  background: #725d61;
+}
+
+.letter-heart {
+  color: #d49a97;
+}
+
+.letter-paper h2 {
+  color: #f0e4d7;
+}
+
+.letter-paper h2 em,
+.letter-question h3 em {
+  color: #d7a5a0;
+}
+
+.letter-date {
+  color: #c5afa0;
+}
+
+.letter-body {
+  color: #e0d0c1;
+}
+
+.letter-body strong {
+  color: #e0a7a0;
+}
+
+.letter-question {
+  border-top-color: #5b4b51;
+}
+
+.handwriting,
+.letter-end {
+  color: #d2aa91;
+}
+
+.letter-question h3 {
+  color: #f0e4d7;
+}
+
+.try-again {
+  color: #e7aaa4;
+}
+
+.already-yes {
+  color: #e6b4aa;
+}
+
+.scroll-note {
+  color: #d4b49e;
+  background: #332c34;
+  border-top-color: #51434b;
+}
+
+.note-modal .studio-dialog {
+  color: #f0dfc3;
+  background: #594833;
+  border-color: #827052;
+}
+
+.sweet-note {
+  color: #f0dfc3;
+}
+
+.note-tape {
+  background: #a4865d99;
+}
+
+.sweet-note > svg {
+  color: #e0b3a1;
+}
+
+.sweet-note h2 {
+  color: #f3e4ce;
+}
+
+.sweet-note p {
+  color: #edcf9f;
+}
+
+.music-modal .studio-dialog {
+  background: #2b2730;
+}
+
+.music-panel h2 {
+  color: #f0e4d7;
+}
+
+.music-panel h2 em {
+  color: #d7a5a0;
+}
+
+.music-panel > p {
+  color: #d0beb1;
+}
+
+.audio-upload {
+  border-top-color: #51434b;
+}
+
+.audio-upload > small {
+  color: #c8b7aa;
+}
+
+.audio-filename {
+  color: #c4d0b0;
+}
+
+.audio-actions .text-button {
+  color: #e0a9a3;
+}
+
+.celebration {
+  color: #f0e4d7;
+  background: #2b2730f5;
+  border: 1px solid #665258;
+  box-shadow: 0 20px 90px #08070c99;
+}
+
+.celebration > svg {
+  color: #d4b07a;
+}
+
+.celebration em {
+  color: #d8a6a1;
+}
+
+.celebration p {
+  color: #d2c0b2;
+}
+
+/* Preserve a clear keyboard indicator against the dark surfaces. */
+.photo-editor button:focus-visible,
+.dialog-backdrop button:focus-visible,
+.celebration button:focus-visible {
+  outline: 2px solid #e1aaa2;
+  outline-offset: 3px;
+}

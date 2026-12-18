@@ -90,22 +90,22 @@ export default function StudioScene({
     <svg
       className="studio-svg"
       viewBox="0 0 1200 740"
-      aria-label="A warm art studio with small hanging Polaroids, posters, a Stone Mountain window and a wooden desk full of little details"
+      aria-label="A softly lit art studio after dark with small hanging Polaroids, posters, a Stone Mountain window and a detailed walnut desk"
       role="group"
     >
       <defs>
         <linearGradient id="wall" x2="1" y2="1">
-          <stop stopColor="#ede4d4" />
-          <stop offset=".6" stopColor="#f1e5d6" />
-          <stop offset="1" stopColor="#e3ccba" />
+          <stop stopColor="#25242c" />
+          <stop offset=".6" stopColor="#353039" />
+          <stop offset="1" stopColor="#493735" />
         </linearGradient>
         <linearGradient id="wood" x2="0" y2="1">
-          <stop stopColor="#bc8862" />
-          <stop offset="1" stopColor="#d2a37c" />
+          <stop stopColor="#674739" />
+          <stop offset="1" stopColor="#9a6c4e" />
         </linearGradient>
         <linearGradient id="deskfront" x2="0" y2="1">
-          <stop stopColor="#a67453" />
-          <stop offset="1" stopColor="#855b43" />
+          <stop stopColor="#614333" />
+          <stop offset="1" stopColor="#392b29" />
         </linearGradient>
         <linearGradient id="sunset" x2="0" y2="1">
           <stop stopColor="#c6c4cb" />
@@ -117,7 +117,7 @@ export default function StudioScene({
           <stop offset="1" stopColor="#793d45" />
         </linearGradient>
         <radialGradient id="warmglow">
-          <stop stopColor="#ffe7b5" stopOpacity=".42" />
+          <stop stopColor="#e8b16d" stopOpacity=".3" />
           <stop offset="1" stopColor="#ffe7b5" stopOpacity="0" />
         </radialGradient>
         <pattern
@@ -169,8 +169,8 @@ export default function StudioScene({
       </defs>
       <rect width="1200" height="740" fill="url(#wall)" />
       <rect width="1200" height="740" fill="url(#walltexture)" />
-      <path d="M0 479H1200V740H0Z" fill="#c2a88e" opacity=".32" />
-      <path d="M0 482H1200" stroke="#c6b29a" strokeWidth="5" />
+      <path d="M0 479H1200V740H0Z" fill="#211e26" opacity=".7" />
+      <path d="M0 482H1200" stroke="#514149" strokeWidth="5" />
       <ellipse cx="1005" cy="475" rx="300" ry="260" fill="url(#warmglow)" />
       <g className="fairy-lights">
         <path
@@ -189,7 +189,7 @@ export default function StudioScene({
           return (
             <g key={x}>
               <path d={`M${x} ${y}v14`} stroke="#a28b65" strokeWidth="1.2" />
-              <circle cx={x} cy={y + 16} r="11" fill="#ffefbd" opacity=".18" />
+              <circle cx={x} cy={y + 16} r="15" fill="#ffd897" opacity=".14" />
               <ellipse
                 cx={x}
                 cy={y + 17}
@@ -465,8 +465,8 @@ export default function StudioScene({
         ))}
       </g>
       <g className="window-frame" filter="url(#paper-shadow)">
-        <rect x="822" y="86" width="281" height="345" rx="81" fill="#b29879" />
-        <rect x="828" y="91" width="269" height="333" rx="76" fill="#f7efd9" />
+        <rect x="822" y="86" width="281" height="345" rx="81" fill="#76605b" />
+        <rect x="828" y="91" width="269" height="333" rx="76" fill="#ad9580" />
         <g {...editable("window")}>
           <rect
             x="835"
@@ -483,8 +483,8 @@ export default function StudioScene({
               y="99"
               width="255"
               height="319"
-              fill="#d99775"
-              opacity=".13"
+              fill="#252b43"
+              opacity=".43"
             />
             <path
               d="M832 106L1094 361V407L831 158Z"
@@ -494,7 +494,7 @@ export default function StudioScene({
           </g>
           <path
             d="M962 100V416M835 259H1090"
-            stroke="#f3e6cf"
+            stroke="#ac927b"
             strokeWidth="9"
           />
           <path
@@ -504,14 +504,14 @@ export default function StudioScene({
             opacity=".5"
           />
         </g>
-        <rect x="810" y="422" width="305" height="15" rx="6" fill="#e9dac0" />
+        <rect x="810" y="422" width="305" height="15" rx="6" fill="#9a806a" />
         <path
           d="M829 104Q814 252 799 421H837Q857 270 850 104Z"
-          fill="#c4968a"
+          fill="#68515b"
         />
         <path
           d="M1096 104Q1111 252 1126 421H1088Q1069 270 1076 104Z"
-          fill="#c4968a"
+          fill="#68515b"
         />
         <path
           d="M836 111Q829 268 817 411M1090 111Q1093 268 1109 411"
@@ -545,7 +545,7 @@ export default function StudioScene({
         textAnchor="middle"
         fontFamily="Caveat"
         fontSize="18"
-        fill="#9b7d6c"
+        fill="#baa097"
         transform="rotate(-4 582 371)"
       >
         our little corner of the universe
@@ -556,7 +556,7 @@ export default function StudioScene({
           fill="url(#wood)"
         />
         <path d="M109 510H1090L1163 622H38Z" fill="url(#grain)" />
-        <path d="M38 623Q599 636 1164 623V641Q599 653 38 639Z" fill="#a67450" />
+        <path d="M38 623Q599 636 1164 623V641Q599 653 38 639Z" fill="#634432" />
         <path
           d="M42 626Q600 637 1160 626"
           fill="none"
@@ -566,7 +566,7 @@ export default function StudioScene({
         <path d="M76 643H1123V740H76Z" fill="url(#deskfront)" />
         <path
           d="M106 740V651H343V740M878 740V651H1090V740"
-          fill="#936344"
+          fill="#50382d"
           stroke="#795438"
           strokeWidth="2"
         />
@@ -576,7 +576,7 @@ export default function StudioScene({
           width="210"
           height="58"
           rx="4"
-          fill="#aa7855"
+          fill="#684937"
           stroke="#855d41"
         />
         <rect
@@ -585,7 +585,7 @@ export default function StudioScene({
           width="184"
           height="58"
           rx="4"
-          fill="#aa7855"
+          fill="#684937"
           stroke="#855d41"
         />
         <path
@@ -601,7 +601,7 @@ export default function StudioScene({
           strokeLinecap="round"
         />
         <path d="M343 651H878V740H343Z" fill="#8c634b" />
-        <path d="M358 665H860V740H358Z" fill="#b3977e" />
+        <path d="M358 665H860V740H358Z" fill="#29232b" />
         <path d="M98 509H1094" stroke="#e2b18b" strokeWidth="2" />
       </g>
       <path
