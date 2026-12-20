@@ -19,8 +19,6 @@ import {
   MoveHorizontal,
   Sparkles,
   ImagePlus,
-  Upload,
-  Trash2,
 } from "lucide-react";
 import { toast } from "sonner";
 import StudioScene from "@/components/StudioScene";
@@ -39,9 +37,8 @@ import {
 
 const PHOTO_KEY = "hafsa-studio-photos-v1";
 const PHOTO_ROTATION_KEY = "hafsa-studio-photo-rotation-v1";
-const LAPTOP_IMAGE_KEY = "hafsa-studio-laptop-image-v1";
 const SHARED_AUDIO_URL = `${import.meta.env.BASE_URL}audio/Kiss%20Me.mp3`;
-const SHARED_LAPTOP_IMAGE_URL = `${import.meta.env.BASE_URL}laptop-screen/laptop-screen.jpg`;
+const SHARED_LAPTOP_MANIFEST_URL = `${import.meta.env.BASE_URL}laptop-screen/laptop-manifest.json`;
 const SHARED_IMAGE_FILE = /\.(?:avif|gif|jpe?g|png|webp)$/i;
 const PRE_ACCEPT_INTERACTIONS = new Set([
   "spidermanPoster",
@@ -116,22 +113,13 @@ export default function Home() {
   const [noteOpen, setNoteOpen] = useState(false);
   const [laptopOpen, setLaptopOpen] = useState(false);
   const [laptopDialogOpen, setLaptopDialogOpen] = useState(false);
-  const [laptopImage, setLaptopImage] = useState(() => {
-    try {
-      return localStorage.getItem(LAPTOP_IMAGE_KEY) || "";
-    } catch {
-      return "";
-    }
-  });
-  const [sharedLaptopImageAvailable, setSharedLaptopImageAvailable] =
-    useState(false);
-  const [laptopBusy, setLaptopBusy] = useState(false);
+  const [sharedLaptopImages, setSharedLaptopImages] = useState<string[]>([]);
+  const [laptopRotationStep, setLaptopRotationStep] = useState(0);
   const [celebrating, setCelebrating] = useState(false);
   const [hearts, setHearts] = useState<FloatingHeart[]>([]);
   const [busy, setBusy] = useState(false);
   const [fit, setFit] = useState(false);
   const fileInput = useRef<HTMLInputElement>(null);
-  const laptopFileInput = useRef<HTMLInputElement>(null);
   const target = useRef<PhotoId>("photo1");
   const photoBusy = useRef(false);
   const currentPhotos = useRef(photos);
@@ -183,20 +171,43 @@ export default function Home() {
   }, []);
   useEffect(() => {
     let active = true;
-    const image = new Image();
-    image.onload = () => {
-      if (active) setSharedLaptopImageAvailable(image.naturalWidth > 0);
-    };
-    image.onerror = () => {
-      if (active) setSharedLaptopImageAvailable(false);
-    };
-    image.src = SHARED_LAPTOP_IMAGE_URL;
+    void fetch(`${SHARED_LAPTOP_MANIFEST_URL}?v=${Date.now()}`)
+      .then(async response => {
+        if (!response.ok) return [];
+        const names: unknown = await response.json();
+        if (!Array.isArray(names)) return [];
+        return names
+          .filter(
+            (name): name is string =>
+              typeof name === "string" &&
+              !name.includes("/") &&
+              !name.includes("\\") &&
+              SHARED_IMAGE_FILE.test(name)
+          )
+          .map(
+            name =>
+              `${import.meta.env.BASE_URL}laptop-screen/${encodeURIComponent(name)}`
+          );
+      })
+      .then(sources => {
+        if (active) setSharedLaptopImages(sources);
+      })
+      .catch(() => {
+        if (active) setSharedLaptopImages([]);
+      });
     return () => {
       active = false;
-      image.onload = null;
-      image.onerror = null;
     };
   }, []);
+  useEffect(() => {
+    if (sharedLaptopImages.length < 2) return;
+    const timer = window.setInterval(
+      () =>
+        setLaptopRotationStep(step => (step + 1) % sharedLaptopImages.length),
+      5000
+    );
+    return () => window.clearInterval(timer);
+  }, [sharedLaptopImages.length]);
   useEffect(() => {
     try {
       localStorage.setItem(PHOTO_ROTATION_KEY, String(autoRotate));
@@ -380,7 +391,6 @@ export default function Home() {
     );
     if (id === "celsius") setNoteOpen(true);
     if (id === "phone") spotify("Whatever She Wants Bryson Tiller");
-    if (id === "lamp") toast("A little light, just for you.", { id: "lamp" });
   };
   const choosePhoto = (id: PhotoId) => {
     if (photoBusy.current) return;
@@ -419,33 +429,10 @@ export default function Home() {
       if (fileInput.current) fileInput.current.value = "";
     }
   };
-  const replaceLaptopImage = async (file?: File) => {
-    if (!file || laptopBusy) return;
-    setLaptopBusy(true);
-    try {
-      const data = await resizePhoto(file);
-      localStorage.setItem(LAPTOP_IMAGE_KEY, data);
-      setLaptopImage(data);
-      toast.success("Saved in this browser, separate from the room photos.");
-    } catch (e) {
-      toast.error(
-        e instanceof Error ? e.message : "Could not save this laptop picture."
-      );
-    } finally {
-      setLaptopBusy(false);
-      if (laptopFileInput.current) laptopFileInput.current.value = "";
-    }
-  };
-  const removeLaptopImage = () => {
-    try {
-      localStorage.removeItem(LAPTOP_IMAGE_KEY);
-      setLaptopImage("");
-    } catch {
-      toast.error("This browser could not remove the saved laptop picture.");
-    }
-  };
-  const visibleLaptopImage =
-    laptopImage || (sharedLaptopImageAvailable ? SHARED_LAPTOP_IMAGE_URL : "");
+  const sharedLaptopImageAvailable = sharedLaptopImages.length > 0;
+  const visibleLaptopImage = sharedLaptopImageAvailable
+    ? sharedLaptopImages[laptopRotationStep % sharedLaptopImages.length]
+    : "";
   return (
     <div
       className={`world-page immersive-world ${editing ? "editing-world" : ""}`}
@@ -538,14 +525,6 @@ export default function Home() {
         accept="image/jpeg,image/png,image/webp,image/avif,image/gif"
         onChange={e => void replacePhoto(e.target.files?.[0])}
       />
-      <input
-        ref={laptopFileInput}
-        className="visually-hidden"
-        aria-label="Choose a separate picture for the laptop screen"
-        type="file"
-        accept="image/jpeg,image/png,image/webp,image/avif,image/gif"
-        onChange={e => void replaceLaptopImage(e.target.files?.[0])}
-      />
       {letter && (
         <LoveLetter
           days={days}
@@ -565,40 +544,22 @@ export default function Home() {
               {visibleLaptopImage ? (
                 <img
                   src={visibleLaptopImage}
-                  alt="Your separate laptop screen picture"
+                  alt={`Laptop picture ${laptopRotationStep + 1} of ${sharedLaptopImages.length} from GitHub`}
                 />
               ) : (
                 <div className="laptop-photo-empty">
                   <ImagePlus size={31} strokeWidth={1.3} />
-                  <span>A little place for your picture</span>
+                  <span>Waiting for GitHub pictures</span>
                 </div>
               )}
             </div>
             <p>
-              {laptopImage
-                ? "This picture is saved only in this browser and stays separate from the rotating room photos."
-                : sharedLaptopImageAvailable
-                  ? "Showing the shared GitHub picture. Add a different picture here to override it only in this browser."
-                  : "Choose a picture here, or add a shared JPEG at client/public/laptop-screen/laptop-screen.jpg. It stays separate from the rotating room photos."}
+              {sharedLaptopImageAvailable
+                ? sharedLaptopImages.length > 1
+                  ? `Rotating through ${sharedLaptopImages.length} shared pictures from GitHub every five seconds. Add more supported image files to client/public/laptop-screen/ to include them.`
+                  : "Showing the shared picture from GitHub. Add more supported image files to client/public/laptop-screen/ to start a rotation."
+                : "No laptop pictures found. Commit supported image files to client/public/laptop-screen/ on GitHub, then wait for Pages to deploy."}
             </p>
-            <div className="laptop-photo-actions">
-              <button
-                className="primary-button"
-                onClick={() => laptopFileInput.current?.click()}
-                disabled={laptopBusy}
-              >
-                <Upload size={15} />
-                {laptopBusy ? "Preparing picture…" : "Choose a picture"}
-              </button>
-              {laptopImage && (
-                <button
-                  className="secondary-button"
-                  onClick={removeLaptopImage}
-                >
-                  <Trash2 size={14} /> Remove picture
-                </button>
-              )}
-            </div>
           </div>
         </StudioDialog>
       )}

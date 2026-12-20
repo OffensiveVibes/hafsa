@@ -21,6 +21,7 @@ export default function DeskObjects({
   const paint = (name: string) => `url(#${id(name)})`;
   const [motions, setMotions] = React.useState<Record<string, boolean>>({});
   const [knifeOpen, setKnifeOpen] = React.useState(false);
+  const [lampOn, setLampOn] = React.useState(true);
   const [spills, setSpills] = React.useState<
     Record<"coffee" | "glass", "ready" | "spilling" | "spilled">
   >({ coffee: "ready", glass: "ready" });
@@ -40,6 +41,10 @@ export default function DeskObjects({
   };
   const activate = (objectId: string, event: React.MouseEvent<SVGGElement>) => {
     event.stopPropagation();
+    if (objectId === "lamp") {
+      setLampOn(value => !value);
+      return;
+    }
     if (objectId === "knife") {
       setKnifeOpen(value => !value);
       return;
@@ -330,23 +335,33 @@ export default function DeskObjects({
       `}</style>
 
       {/* The parent supplies the tabletop; light stays transparent over its wood. */}
-      <g pointerEvents="none" aria-hidden="true">
-        <ellipse
-          cx="1005"
-          cy="537"
-          rx="126"
-          ry="43"
-          fill={paint("lamp-light")}
-        />
-        <path
-          d="M1035 414L951 546Q1030 573 1120 543L1089 417Z"
-          fill={paint("beam")}
-        />
-      </g>
+      {lampOn && (
+        <g pointerEvents="none" aria-hidden="true">
+          <ellipse
+            cx="1005"
+            cy="537"
+            rx="126"
+            ry="43"
+            fill={paint("lamp-light")}
+          />
+          <path
+            d="M1035 414L951 546Q1030 573 1120 543L1089 417Z"
+            fill={paint("beam")}
+          />
+        </g>
+      )}
 
-      <g {...interactive("lamp", "Touch the warm brass desk lamp")}>
+      <g
+        {...interactive(
+          "lamp",
+          lampOn ? "Turn off the desk lamp" : "Turn on the desk lamp"
+        )}
+        aria-pressed={lampOn}
+      >
         <title>
-          A little articulated brass lamp, casting a pool of honey-colored light
+          {lampOn
+            ? "A little articulated brass lamp, casting a pool of honey-colored light"
+            : "A little articulated brass desk lamp, switched off"}
         </title>
         <ellipse
           cx="1055"
@@ -363,13 +378,19 @@ export default function DeskObjects({
           stroke="#94704d"
           strokeWidth="0.8"
         />
-        <ellipse cx="1048" cy="523" rx="34" ry="9" fill={paint("shade")} />
+        <ellipse
+          cx="1048"
+          cy="523"
+          rx="34"
+          ry="9"
+          fill={lampOn ? paint("shade") : "#62503b"}
+        />
         <path
           d="M1020 521Q1044 514 1072 523"
           fill="none"
-          stroke="#f4d6a4"
+          stroke={lampOn ? "#f4d6a4" : "#514431"}
           strokeWidth="1"
-          opacity="0.65"
+          opacity={lampOn ? "0.65" : "0.35"}
         />
         <path
           d="M1048 517L1029 451L1061 402"
@@ -409,17 +430,17 @@ export default function DeskObjects({
         />
         <path
           d="M1048 378Q1063 370 1074 383L1100 412Q1074 432 1035 416Z"
-          fill={paint("shade")}
-          stroke="#a17b4d"
+          fill={lampOn ? paint("shade") : "#62503b"}
+          stroke={lampOn ? "#a17b4d" : "#4b3d2e"}
           strokeWidth="0.9"
         />
         <path
           d="M1050 380Q1061 378 1068 385L1085 405"
           fill="none"
-          stroke="#f6deb0"
+          stroke={lampOn ? "#f6deb0" : "#8a7557"}
           strokeWidth="2"
           strokeLinecap="round"
-          opacity="0.65"
+          opacity={lampOn ? "0.65" : "0.3"}
         />
         <ellipse
           cx="1068"
@@ -427,14 +448,26 @@ export default function DeskObjects({
           rx="33"
           ry="9.3"
           transform="rotate(-2 1068 415)"
-          fill="#8a653d"
+          fill={lampOn ? "#8a653d" : "#514532"}
         />
-        <ellipse cx="1068" cy="414.4" rx="29.9" ry="7.2" fill="#f6dca5" />
-        <ellipse cx="1067" cy="413.3" rx="13" ry="4.5" fill="#fff0c5" />
+        <ellipse
+          cx="1068"
+          cy="414.4"
+          rx="29.9"
+          ry="7.2"
+          fill={lampOn ? "#f6dca5" : "#574a36"}
+        />
+        <ellipse
+          cx="1067"
+          cy="413.3"
+          rx="13"
+          ry="4.5"
+          fill={lampOn ? "#fff0c5" : "#403a30"}
+        />
         <path
           d="M1037 415Q1068 426 1098 413"
           fill="none"
-          stroke="#e1bb7e"
+          stroke={lampOn ? "#e1bb7e" : "#514431"}
           strokeWidth="1.6"
         />
         <path
@@ -611,6 +644,38 @@ export default function DeskObjects({
           fill="none"
           stroke="#fff1cc"
           strokeWidth="2"
+        />
+      </g>
+
+      <g transform="translate(133 547) rotate(-8 16 5)" aria-hidden="true">
+        <path
+          d="M0 1Q1 -1 4 -1H14L13 7Q12.5 10 8 10H5Q1.5 10 1 7Z"
+          fill="#26343b"
+          stroke="#101418"
+          strokeWidth="1.4"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M18 -1H28Q31 -1 32 2L31 7Q30.5 10 26 10H22Q19 10 18 7Z"
+          fill="#26343b"
+          stroke="#101418"
+          strokeWidth="1.4"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M14 2Q16 0 18 2M1 1L-4 -1M32 2L37 0"
+          fill="none"
+          stroke="#11161a"
+          strokeWidth="1.7"
+          strokeLinecap="round"
+        />
+        <path
+          d="M4 1H9M21 1H27"
+          fill="none"
+          stroke="#aab9bb"
+          strokeWidth="0.8"
+          strokeLinecap="round"
+          opacity="0.65"
         />
       </g>
 
@@ -1368,7 +1433,7 @@ export default function DeskObjects({
                   letterSpacing=".6"
                   fill="#a6b6b3"
                 >
-                  ADD A PICTURE FROM THE LAPTOP
+                  ADD IMAGES TO THE GITHUB LAPTOP FOLDER
                 </text>
               </g>
             )}

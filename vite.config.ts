@@ -56,7 +56,7 @@ function writeToLogFile(source: LogSource, entries: unknown[]) {
   const logPath = path.join(LOG_DIR, `${source}.log`);
 
   // Format entries with timestamps
-  const lines = entries.map((entry) => {
+  const lines = entries.map(entry => {
     const ts = new Date().toISOString();
     return `[${ts}] ${JSON.stringify(entry)}`;
   });
@@ -131,7 +131,7 @@ function vitePluginManusDebugCollector(): Plugin {
         }
 
         let body = "";
-        req.on("data", (chunk) => {
+        req.on("data", chunk => {
           body += chunk.toString();
         });
 
@@ -163,20 +163,39 @@ function vitePluginPublicPlatformConfig(): Plugin {
       });
     },
     generateBundle() {
-      this.emitFile({ type: "asset", fileName: "api/platform/config.js", source: publicPlatformScript() });
+      this.emitFile({
+        type: "asset",
+        fileName: "api/platform/config.js",
+        source: publicPlatformScript(),
+      });
     },
   };
 }
 
-const SHARED_IMAGE_DIRECTORY = path.resolve(PROJECT_ROOT, "client/public/images");
+const SHARED_IMAGE_DIRECTORY = path.resolve(
+  PROJECT_ROOT,
+  "client/public/images"
+);
+const LAPTOP_IMAGE_DIRECTORY = path.resolve(
+  PROJECT_ROOT,
+  "client/public/laptop-screen"
+);
 const SHARED_IMAGE_EXTENSIONS = /\.(?:avif|gif|jpe?g|png|webp)$/i;
 
-function sharedImageFiles(): string[] {
+function imageFilesFrom(directory: string): string[] {
   return fs
-    .readdirSync(SHARED_IMAGE_DIRECTORY, { withFileTypes: true })
+    .readdirSync(directory, { withFileTypes: true })
     .filter(file => file.isFile() && SHARED_IMAGE_EXTENSIONS.test(file.name))
     .map(file => file.name)
     .sort((a, b) => a.localeCompare(b));
+}
+
+function sharedImageFiles(): string[] {
+  return imageFilesFrom(SHARED_IMAGE_DIRECTORY);
+}
+
+function laptopImageFiles(): string[] {
+  return imageFilesFrom(LAPTOP_IMAGE_DIRECTORY);
 }
 
 function vitePluginSharedPhotoManifest(): Plugin {
@@ -188,12 +207,25 @@ function vitePluginSharedPhotoManifest(): Plugin {
         res.setHeader("Cache-Control", "no-store");
         res.end(JSON.stringify(sharedImageFiles()));
       });
+      server.middlewares.use(
+        "/laptop-screen/laptop-manifest.json",
+        (_req, res) => {
+          res.setHeader("Content-Type", "application/json");
+          res.setHeader("Cache-Control", "no-store");
+          res.end(JSON.stringify(laptopImageFiles()));
+        }
+      );
     },
     generateBundle() {
       this.emitFile({
         type: "asset",
         fileName: "images/photo-manifest.json",
         source: JSON.stringify(sharedImageFiles()),
+      });
+      this.emitFile({
+        type: "asset",
+        fileName: "laptop-screen/laptop-manifest.json",
+        source: JSON.stringify(laptopImageFiles()),
       });
     },
   };
@@ -256,7 +288,14 @@ export default defineConfig({
       strict: true,
       // Setting deny replaces Vite's defaults, so they are repeated here first. Then dotfiles, and the
       // browser debug logs: they can hold request data of the people testing the Preview.
-      deny: [".env", ".env.*", "*.{crt,pem}", "**/.git/**", "**/.*", "**/.manus-logs/**"],
+      deny: [
+        ".env",
+        ".env.*",
+        "*.{crt,pem}",
+        "**/.git/**",
+        "**/.*",
+        "**/.manus-logs/**",
+      ],
     },
   },
 });

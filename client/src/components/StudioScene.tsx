@@ -50,6 +50,7 @@ export default function StudioScene({
 }: Props) {
   const [posterMotion, setPosterMotion] = useState(0);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [accessoryDrawerOpen, setAccessoryDrawerOpen] = useState(false);
   const [scarfBreeze, setScarfBreeze] = useState(false);
   const editable = (id: PhotoId) => ({
     role: "button" as const,
@@ -465,45 +466,45 @@ export default function StudioScene({
         <g className="scarf-cloth" aria-hidden="true">
           <path
             d="M69 155Q61 176 58 205L44 454Q56 465 75 459L86 238Q88 193 82 155Z"
-            fill="#b99b78"
-            stroke="#846d57"
+            fill="#17181d"
+            stroke="#08090c"
             strokeWidth="1.1"
             strokeLinejoin="round"
           />
           <path
             d="M78 155Q89 178 94 209L118 455Q106 465 88 459L78 239Q73 193 73 155Z"
-            fill="#c3a17a"
-            stroke="#846d57"
+            fill="#292a30"
+            stroke="#0d0e12"
             strokeWidth="1.1"
             strokeLinejoin="round"
           />
           <path
             d="M71 156Q68 179 73 210L76 458Q84 465 94 459L88 214Q87 180 82 156Z"
-            fill="#2e8d83"
-            stroke="#1c6e69"
+            fill="#101115"
+            stroke="#050609"
             strokeWidth="1"
             strokeLinejoin="round"
           />
           <path
             d="M74 170Q70 205 76 235L79 445"
             fill="none"
-            stroke="#7fc2b1"
+            stroke="#575961"
             strokeWidth="2.4"
-            strokeLinecap="round"
-            opacity="0.62"
-          />
-          <path
-            d="M53 351L47 451M101 340L113 450"
-            fill="none"
-            stroke="#ddc3a0"
-            strokeWidth="1.3"
             strokeLinecap="round"
             opacity="0.7"
           />
           <path
+            d="M53 351L47 451M101 340L113 450"
+            fill="none"
+            stroke="#41434a"
+            strokeWidth="1.3"
+            strokeLinecap="round"
+            opacity="0.8"
+          />
+          <path
             d="M70 156Q76 166 84 156"
             fill="none"
-            stroke="#67b7a6"
+            stroke="#6b6d73"
             strokeWidth="3"
             strokeLinecap="round"
           />
@@ -731,18 +732,6 @@ export default function StudioScene({
           fill="#684937"
           stroke="#855d41"
         />
-        <path
-          d="M956 683h52"
-          stroke="#765639"
-          strokeWidth="7"
-          strokeLinecap="round"
-        />
-        <path
-          d="M956 681h52"
-          stroke="#d3b17b"
-          strokeWidth="4"
-          strokeLinecap="round"
-        />
         <path d="M343 651H878V740H343Z" fill="#8c634b" />
         <path d="M358 665H860V740H358Z" fill="#29232b" />
         <path d="M98 509H1094" stroke="#e2b18b" strokeWidth="2" />
@@ -861,6 +850,143 @@ export default function StudioScene({
           x="117"
           y="655"
           width="216"
+          height="64"
+          rx="6"
+          fill="none"
+          stroke="#f4d9ad"
+          strokeWidth="2"
+        />
+      </g>
+      <g
+        className={`accessory-drawer ${accessoryDrawerOpen ? "is-open" : ""}`}
+        role="button"
+        tabIndex={0}
+        aria-pressed={accessoryDrawerOpen}
+        aria-label={
+          accessoryDrawerOpen
+            ? "Close the sunglasses and blue ball drawer"
+            : "Open the sunglasses and blue ball drawer"
+        }
+        onClick={() => setAccessoryDrawerOpen(value => !value)}
+        onKeyDown={event => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            setAccessoryDrawerOpen(value => !value);
+          }
+        }}
+      >
+        <title>
+          Two pairs of sunglasses and a blue ball in the other desk drawer
+        </title>
+        <g className="drawer-accessories" aria-hidden="true">
+          <g transform="rotate(-5 929 670)">
+            <path
+              d="M907 664H923L922 672Q921.5 676 916 676Q911 675 910 671Z"
+              fill="#18242b"
+              stroke="#10161b"
+              strokeWidth="1.4"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M925 664H941L940 672Q939.5 676 934 676Q929 675 928 671Z"
+              fill="#18242b"
+              stroke="#10161b"
+              strokeWidth="1.4"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M923 666Q924 664 926 666M910 665L906 663M941 665L945 663"
+              fill="none"
+              stroke="#222d34"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+            />
+            <path
+              d="M912 666H918M930 666H936"
+              stroke="#a9c3cf"
+              strokeWidth="0.8"
+              strokeLinecap="round"
+              opacity="0.65"
+            />
+          </g>
+          <g>
+            <circle
+              cx="966"
+              cy="670"
+              r="7.2"
+              fill="#ffc94f"
+              stroke="#df6486"
+              strokeWidth="2.2"
+            />
+            <circle
+              cx="986"
+              cy="670"
+              r="7.2"
+              fill="#ffc94f"
+              stroke="#df6486"
+              strokeWidth="2.2"
+            />
+            <circle cx="966" cy="670" r="2.4" fill="#67458e" />
+            <circle cx="986" cy="670" r="2.4" fill="#67458e" />
+            <path
+              d="M973 669Q976 666 979 669M959 668L955 665M993 668L997 665"
+              fill="none"
+              stroke="#df6486"
+              strokeWidth="2"
+              strokeLinecap="round"
+            />
+            <path
+              d="M964 665l1 2m2-2-1 2m17-2 1 2m2-2-1 2"
+              stroke="#fff5c9"
+              strokeWidth="0.8"
+            />
+          </g>
+          <circle
+            cx="1047"
+            cy="670"
+            r="9"
+            fill="#287bd8"
+            stroke="#1657a6"
+            strokeWidth="1.2"
+          />
+          <path
+            d="M1042 664Q1047 661 1051 665M1040 671Q1047 674 1054 670"
+            fill="none"
+            stroke="#91d2ff"
+            strokeWidth="1"
+            strokeLinecap="round"
+            opacity="0.8"
+          />
+          <circle cx="1044" cy="666" r="1.2" fill="#d9f2ff" />
+        </g>
+        <g className="drawer-face">
+          <rect
+            x="892"
+            y="658"
+            width="184"
+            height="58"
+            rx="4"
+            fill="#684937"
+            stroke="#855d41"
+          />
+          <path
+            d="M956 683h52"
+            stroke="#765639"
+            strokeWidth="7"
+            strokeLinecap="round"
+          />
+          <path
+            d="M956 681h52"
+            stroke="#d3b17b"
+            strokeWidth="4"
+            strokeLinecap="round"
+          />
+        </g>
+        <rect
+          className="drawer-focus"
+          x="889"
+          y="655"
+          width="190"
           height="64"
           rx="6"
           fill="none"

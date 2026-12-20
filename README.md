@@ -33,9 +33,9 @@ The four default files above are also used when rotation is off. If you delete o
 
 The browser's photo editor is separate from GitHub. Open it by adding `#edit` to the site URL. Its photo replacements and the **Rotate all frames** setting are saved only in that browser; they do not change the repository or other visitors' copies.
 
-## Add a shared laptop-screen picture
+## Add shared laptop-screen pictures
 
-Upload a JPEG named `laptop-screen.jpg` to [`client/public/laptop-screen/`](https://github.com/OffensiveVibes/hafsa/tree/main/client/public/laptop-screen), giving it this exact path: `client/public/laptop-screen/laptop-screen.jpg`. Commit it to `main` and wait for **Deploy Hafsa Studio to GitHub Pages** to finish. The laptop uses it as a shared default; this folder is outside `client/public/images/`, so the picture will not join the room-photo rotation. A picture selected through the laptop dialog overrides the shared image only in that browser; choose **Remove picture** to show the shared one again.
+The laptop screen uses only image files committed to GitHub in the [laptop-screen folder](https://github.com/OffensiveVibes/hafsa/tree/main/client/public/laptop-screen). Add any top-level `.jpg`, `.jpeg`, `.png`, `.webp`, `.avif`, or `.gif` files there; all supported files rotate on the laptop every five seconds. Commit changes to `main` and wait for **Deploy Hafsa Studio to GitHub Pages** to finish. There is no laptop image picker on the site. This folder is outside `client/public/images/`, so its images stay separate from the rotating room-photo set. The current uploaded picture is [`laptop-screen.png`](https://github.com/OffensiveVibes/hafsa/blob/main/client/public/laptop-screen/laptop-screen.png).
 
 ## Replace or remove the shared song
 

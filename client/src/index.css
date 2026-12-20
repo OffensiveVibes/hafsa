@@ -458,37 +458,45 @@ p {
   transform: translate(-198px, 26px) scale(0.5);
 }
 .perfume-drawer,
+.accessory-drawer,
 .wall-scarf {
   cursor: pointer;
   outline: none;
   -webkit-tap-highlight-color: transparent;
 }
 .perfume-drawer:hover,
+.accessory-drawer:hover,
 .wall-scarf:hover {
   filter: brightness(1.06);
 }
-.perfume-drawer .drawer-face {
+.perfume-drawer .drawer-face,
+.accessory-drawer .drawer-face {
   transform-box: fill-box;
   transform-origin: 50% 0;
   transition: transform 0.38s cubic-bezier(0.2, 0.75, 0.28, 1);
 }
-.perfume-drawer.is-open .drawer-face {
+.perfume-drawer.is-open .drawer-face,
+.accessory-drawer.is-open .drawer-face {
   transform: translateY(22px);
 }
-.perfume-drawer .drawer-perfume {
+.perfume-drawer .drawer-perfume,
+.accessory-drawer .drawer-accessories {
   opacity: 0;
   transition: opacity 0.2s ease;
 }
-.perfume-drawer.is-open .drawer-perfume {
+.perfume-drawer.is-open .drawer-perfume,
+.accessory-drawer.is-open .drawer-accessories {
   opacity: 1;
   transition-delay: 0.08s;
 }
 .perfume-drawer .drawer-focus,
+.accessory-drawer .drawer-focus,
 .wall-scarf .scarf-focus {
   opacity: 0;
   pointer-events: none;
 }
 .perfume-drawer:focus-visible .drawer-focus,
+.accessory-drawer:focus-visible .drawer-focus,
 .wall-scarf:focus-visible .scarf-focus {
   opacity: 1;
 }
