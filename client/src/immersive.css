@@ -184,6 +184,29 @@ body,
 .immersive-world .editable-image.is-editing:hover {
   filter: drop-shadow(0 0 9px #f2c0a2);
 }
+.immersive-world .spiderman-poster {
+  cursor: pointer;
+}
+.immersive-world .spiderman-poster-motion {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: poster-hop 560ms cubic-bezier(0.24, 0.85, 0.4, 1);
+}
+@keyframes poster-hop {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+  28% {
+    transform: translateY(-11px) rotate(-2deg);
+  }
+  52% {
+    transform: translateY(-1px) rotate(2deg);
+  }
+  74% {
+    transform: translateY(-4px) rotate(-1deg);
+  }
+}
 @media (max-aspect-ratio: 1/1) {
   .scene-pan-hint {
     display: flex;

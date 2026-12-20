@@ -1471,11 +1471,18 @@ p {
 .desk-envelope.opening > g > path:nth-of-type(3) {
   transform: scaleY(-1);
 }
+.desk-envelope.opened > g > path:nth-of-type(3) {
+  transform: scaleY(-1);
+}
 .desk-envelope > g > circle,
 .desk-envelope > g > path:nth-of-type(5) {
   transition: opacity 0.2s;
 }
 .desk-envelope.opening > g > circle,
 .desk-envelope.opening > g > path:nth-of-type(5) {
+  opacity: 0;
+}
+.desk-envelope.opened > g > circle,
+.desk-envelope.opened > g > path:nth-of-type(5) {
   opacity: 0;
 }

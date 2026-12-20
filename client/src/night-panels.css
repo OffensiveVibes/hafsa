@@ -285,3 +285,69 @@
   outline: 2px solid #e1aaa2;
   outline-offset: 3px;
 }
+
+.laptop-modal .studio-dialog {
+  width: min(480px, calc(100vw - 32px));
+  background: #25242c;
+}
+
+.laptop-panel {
+  padding: 32px;
+  text-align: center;
+}
+
+.laptop-photo-preview {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 8px solid #111419;
+  border-bottom-width: 12px;
+  border-radius: 10px;
+  background: linear-gradient(140deg, #35474a, #171c22 72%);
+  box-shadow:
+    inset 0 0 0 1px #7a807c55,
+    0 9px 24px #09090d66;
+}
+
+.laptop-photo-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.laptop-photo-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: #d1b8a1;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 18px;
+}
+
+.laptop-panel > p {
+  max-width: 340px;
+  margin: 18px auto 21px;
+  color: #c2b4aa;
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+.laptop-photo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.laptop-photo-actions button {
+  min-height: 42px;
+}
+
+@media (max-width: 700px) {
+  .laptop-panel {
+    padding: 29px 22px 24px;
+  }
+}

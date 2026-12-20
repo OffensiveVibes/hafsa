@@ -1,4 +1,4 @@
-import type { MouseEvent } from "react";
+import { useState, type MouseEvent } from "react";
 import DeskObjects from "./DeskObjects";
 import { photoSource, type PhotoId, type PhotoOverrides } from "@/lib/studio";
 
@@ -8,6 +8,9 @@ type Props = {
   accepted: boolean;
   playing: boolean;
   opening: boolean;
+  envelopeOpened: boolean;
+  laptopOpen: boolean;
+  laptopImage: string;
   onEdit: (id: PhotoId) => void;
   onOpen: () => void;
   onInteract: (id: string, e: MouseEvent<SVGGElement>) => void;
@@ -38,19 +41,32 @@ export default function StudioScene({
   accepted,
   playing,
   opening,
+  envelopeOpened,
+  laptopOpen,
+  laptopImage,
   onEdit,
   onOpen,
   onInteract,
 }: Props) {
+  const [posterMotion, setPosterMotion] = useState(0);
   const editable = (id: PhotoId) => ({
     role: "button" as const,
-    tabIndex: editing || accepted ? 0 : -1,
+    tabIndex: editing || accepted || id === "spiderman" ? 0 : -1,
     "aria-label": `${editing ? "Change" : "Touch"} ${id === "window" ? "window image" : id + " image"}`,
-    className: editing ? "editable-image is-editing" : "editable-image",
+    className: [
+      editing ? "editable-image is-editing" : "editable-image",
+      id === "spiderman" ? "spiderman-poster" : "",
+      id === "spiderman" && posterMotion > 0 ? "spiderman-poster-motion" : "",
+    ]
+      .filter(Boolean)
+      .join(" "),
     onClick: (e: MouseEvent<SVGGElement>) => {
       if (editing) {
         e.stopPropagation();
         onEdit(id);
+      } else if (id === "spiderman") {
+        setPosterMotion(value => value + 1);
+        if (accepted) onInteract("spidermanPoster", e);
       } else if (accepted) {
         onInteract("picture", e);
       }
@@ -60,6 +76,14 @@ export default function StudioScene({
         if (editing) {
           e.preventDefault();
           onEdit(id);
+        } else if (id === "spiderman") {
+          e.preventDefault();
+          setPosterMotion(value => value + 1);
+          if (accepted)
+            onInteract(
+              "spidermanPoster",
+              e as unknown as MouseEvent<SVGGElement>
+            );
         } else if (accepted) {
           e.preventDefault();
           onInteract("picture", e as unknown as MouseEvent<SVGGElement>);
@@ -202,7 +226,11 @@ export default function StudioScene({
         })}
       </g>
       <g filter="url(#paper-shadow)">
-        <g transform="rotate(-5 197 225)" {...editable("spiderman")}>
+        <g
+          key={`spiderman-poster-${posterMotion}`}
+          transform="rotate(-5 197 225)"
+          {...editable("spiderman")}
+        >
           <rect
             x="124"
             y="123"
@@ -625,9 +653,11 @@ export default function StudioScene({
         onInteract={onInteract}
         accepted={accepted}
         playing={playing}
+        laptopOpen={laptopOpen}
+        laptopImage={laptopImage}
       />
       <g
-        className={`desk-envelope ${accepted ? "accepted" : ""} ${opening ? "opening" : ""}`}
+        className={`desk-envelope ${accepted ? "accepted" : ""} ${opening ? "opening" : ""} ${envelopeOpened ? "opened" : ""}`}
         role="button"
         tabIndex={0}
         aria-label={
@@ -706,7 +736,7 @@ export default function StudioScene({
           </text>
         </g>
       </g>
-      {!accepted && (
+      {!accepted && !envelopeOpened && (
         <g className="envelope-invitation" pointerEvents="none">
           <text
             x="541"
