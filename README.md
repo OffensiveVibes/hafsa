@@ -33,6 +33,10 @@ The four default files above are also used when rotation is off. If you delete o
 
 The browser's photo editor is separate from GitHub. Open it by adding `#edit` to the site URL. Its photo replacements and the **Rotate all frames** setting are saved only in that browser; they do not change the repository or other visitors' copies.
 
+## Add a shared laptop-screen picture
+
+Upload a JPEG named `laptop-screen.jpg` to [`client/public/laptop-screen/`](https://github.com/OffensiveVibes/hafsa/tree/main/client/public/laptop-screen), giving it this exact path: `client/public/laptop-screen/laptop-screen.jpg`. Commit it to `main` and wait for **Deploy Hafsa Studio to GitHub Pages** to finish. The laptop uses it as a shared default; this folder is outside `client/public/images/`, so the picture will not join the room-photo rotation. A picture selected through the laptop dialog overrides the shared image only in that browser; choose **Remove picture** to show the shared one again.
+
 ## Replace or remove the shared song
 
 The live site uses exactly one shared file: [`client/public/audio/Kiss Me.mp3`](https://github.com/OffensiveVibes/hafsa/blob/main/client/public/audio/Kiss%20Me.mp3). Extra MP3 files in the folder are ignored; they do not create a playlist.

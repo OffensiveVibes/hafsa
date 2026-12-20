@@ -49,6 +49,8 @@ export default function StudioScene({
   onInteract,
 }: Props) {
   const [posterMotion, setPosterMotion] = useState(0);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [scarfBreeze, setScarfBreeze] = useState(false);
   const editable = (id: PhotoId) => ({
     role: "button" as const,
     tabIndex: editing || accepted || id === "spiderman" ? 0 : -1,
@@ -558,6 +560,58 @@ export default function StudioScene({
         <circle cx="1125" cy="99" r="5" fill="#a88b67" />
       </g>
       <g
+        className={`window-scarf ${scarfBreeze ? "breeze-on" : ""}`}
+        role="button"
+        tabIndex={0}
+        aria-pressed={scarfBreeze}
+        aria-label={
+          scarfBreeze ? "Turn off the scarf breeze" : "Turn on the scarf breeze"
+        }
+        onClick={() => setScarfBreeze(value => !value)}
+        onKeyDown={event => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            setScarfBreeze(value => !value);
+          }
+        }}
+      >
+        <title>
+          A soft scarf on the windowsill; click to toggle a little breeze
+        </title>
+        {scarfBreeze && (
+          <g className="scarf-wind" aria-hidden="true">
+            <path d="M886 445q-14-8-27 0M891 453q-11-4-21 2" />
+          </g>
+        )}
+        <path
+          className="scarf-tail"
+          d="M902 429Q915 437 930 434L947 428Q960 424 973 432L967 449Q953 445 941 451Q922 460 904 449Z"
+          fill="#a65e6c"
+          stroke="#70434f"
+          strokeWidth="1.4"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M906 435Q922 443 939 437L951 433Q961 430 969 436M905 443Q921 451 939 444L952 440Q960 438 966 441"
+          fill="none"
+          stroke="#e6c5a0"
+          strokeWidth="2"
+          opacity=".9"
+          pointerEvents="none"
+        />
+        <rect
+          className="scarf-focus"
+          x="898"
+          y="420"
+          width="82"
+          height="43"
+          rx="8"
+          fill="none"
+          stroke="#f4d9ad"
+          strokeWidth="2"
+        />
+      </g>
+      <g
         className="wall-doodles"
         fill="none"
         stroke="#a89376"
@@ -604,7 +658,7 @@ export default function StudioScene({
           width="210"
           height="58"
           rx="4"
-          fill="#684937"
+          fill="#392d2c"
           stroke="#855d41"
         />
         <rect
@@ -617,13 +671,13 @@ export default function StudioScene({
           stroke="#855d41"
         />
         <path
-          d="M198 683h52M956 683h52"
+          d="M956 683h52"
           stroke="#765639"
           strokeWidth="7"
           strokeLinecap="round"
         />
         <path
-          d="M198 681h52M956 681h52"
+          d="M956 681h52"
           stroke="#d3b17b"
           strokeWidth="4"
           strokeLinecap="round"
@@ -631,6 +685,89 @@ export default function StudioScene({
         <path d="M343 651H878V740H343Z" fill="#8c634b" />
         <path d="M358 665H860V740H358Z" fill="#29232b" />
         <path d="M98 509H1094" stroke="#e2b18b" strokeWidth="2" />
+      </g>
+      <g
+        className={`perfume-drawer ${drawerOpen ? "is-open" : ""}`}
+        role="button"
+        tabIndex={0}
+        aria-pressed={drawerOpen}
+        aria-label={
+          drawerOpen ? "Close the perfume drawer" : "Open the perfume drawer"
+        }
+        onClick={() => setDrawerOpen(value => !value)}
+        onKeyDown={event => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            setDrawerOpen(value => !value);
+          }
+        }}
+      >
+        <title>A little perfume drawer built into the desk</title>
+        <g className="drawer-perfume" aria-hidden="true">
+          <rect
+            x="214"
+            y="661"
+            width="22"
+            height="31"
+            rx="5"
+            fill="#b46f73"
+            stroke="#ddb39c"
+          />
+          <rect x="219" y="655" width="12" height="7" rx="1.5" fill="#d6b779" />
+          <rect
+            x="217"
+            y="672"
+            width="16"
+            height="12"
+            rx="1.5"
+            fill="#f0dfc3"
+          />
+          <text
+            x="225"
+            y="680"
+            textAnchor="middle"
+            fontFamily="DM Sans, sans-serif"
+            fontSize="4.2"
+            letterSpacing=".3"
+            fill="#76525a"
+          >
+            PERFUME
+          </text>
+        </g>
+        <g className="drawer-face">
+          <rect
+            x="120"
+            y="658"
+            width="210"
+            height="58"
+            rx="4"
+            fill="#684937"
+            stroke="#855d41"
+          />
+          <path
+            d="M198 683h52"
+            stroke="#765639"
+            strokeWidth="7"
+            strokeLinecap="round"
+          />
+          <path
+            d="M198 681h52"
+            stroke="#d3b17b"
+            strokeWidth="4"
+            strokeLinecap="round"
+          />
+        </g>
+        <rect
+          className="drawer-focus"
+          x="117"
+          y="655"
+          width="216"
+          height="64"
+          rx="6"
+          fill="none"
+          stroke="#f4d9ad"
+          strokeWidth="2"
+        />
       </g>
       <path
         d="M322 539Q320 532 331 532H891Q902 532 905 540L952 613Q956 620 944 620H270Q259 620 265 610Z"

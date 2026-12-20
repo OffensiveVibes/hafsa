@@ -41,6 +41,7 @@ const PHOTO_KEY = "hafsa-studio-photos-v1";
 const PHOTO_ROTATION_KEY = "hafsa-studio-photo-rotation-v1";
 const LAPTOP_IMAGE_KEY = "hafsa-studio-laptop-image-v1";
 const SHARED_AUDIO_URL = `${import.meta.env.BASE_URL}audio/Kiss%20Me.mp3`;
+const SHARED_LAPTOP_IMAGE_URL = `${import.meta.env.BASE_URL}laptop-screen/laptop-screen.jpg`;
 const SHARED_IMAGE_FILE = /\.(?:avif|gif|jpe?g|png|webp)$/i;
 const PRE_ACCEPT_INTERACTIONS = new Set([
   "spidermanPoster",
@@ -122,6 +123,8 @@ export default function Home() {
       return "";
     }
   });
+  const [sharedLaptopImageAvailable, setSharedLaptopImageAvailable] =
+    useState(false);
   const [laptopBusy, setLaptopBusy] = useState(false);
   const [celebrating, setCelebrating] = useState(false);
   const [hearts, setHearts] = useState<FloatingHeart[]>([]);
@@ -176,6 +179,22 @@ export default function Home() {
       .catch(() => {});
     return () => {
       active = false;
+    };
+  }, []);
+  useEffect(() => {
+    let active = true;
+    const image = new Image();
+    image.onload = () => {
+      if (active) setSharedLaptopImageAvailable(image.naturalWidth > 0);
+    };
+    image.onerror = () => {
+      if (active) setSharedLaptopImageAvailable(false);
+    };
+    image.src = SHARED_LAPTOP_IMAGE_URL;
+    return () => {
+      active = false;
+      image.onload = null;
+      image.onerror = null;
     };
   }, []);
   useEffect(() => {
@@ -425,6 +444,8 @@ export default function Home() {
       toast.error("This browser could not remove the saved laptop picture.");
     }
   };
+  const visibleLaptopImage =
+    laptopImage || (sharedLaptopImageAvailable ? SHARED_LAPTOP_IMAGE_URL : "");
   return (
     <div
       className={`world-page immersive-world ${editing ? "editing-world" : ""}`}
@@ -443,7 +464,7 @@ export default function Home() {
               opening={opening}
               envelopeOpened={envelopeOpened}
               laptopOpen={laptopOpen}
-              laptopImage={laptopImage}
+              laptopImage={visibleLaptopImage}
               onEdit={choosePhoto}
               onOpen={openLetter}
               onInteract={handleObject}
@@ -541,9 +562,9 @@ export default function Home() {
         >
           <div className="laptop-panel">
             <div className="laptop-photo-preview">
-              {laptopImage ? (
+              {visibleLaptopImage ? (
                 <img
-                  src={laptopImage}
+                  src={visibleLaptopImage}
                   alt="Your separate laptop screen picture"
                 />
               ) : (
@@ -554,8 +575,11 @@ export default function Home() {
               )}
             </div>
             <p>
-              This picture is saved only in this browser. It stays separate from
-              the rotating room photos.
+              {laptopImage
+                ? "This picture is saved only in this browser and stays separate from the rotating room photos."
+                : sharedLaptopImageAvailable
+                  ? "Showing the shared GitHub picture. Add a different picture here to override it only in this browser."
+                  : "Choose a picture here, or add a shared JPEG at client/public/laptop-screen/laptop-screen.jpg. It stays separate from the rotating room photos."}
             </p>
             <div className="laptop-photo-actions">
               <button
