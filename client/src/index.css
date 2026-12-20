@@ -1068,40 +1068,24 @@ p {
   width: 100%;
   font-size: 10px;
 }
-.audio-upload {
+.audio-status {
   border-top: 1px solid var(--line);
   margin-top: 19px;
-  padding-top: 19px;
+  padding-top: 16px;
   display: flex;
   align-items: center;
   flex-direction: column;
-  gap: 13px;
+  gap: 8px;
 }
-.audio-upload > .secondary-button {
-  font-size: 10px;
-  width: 100%;
+.audio-status > span {
+  font-size: 9px;
+  color: #809076;
 }
-.audio-upload > small {
+.audio-status > small {
   font-size: 8px;
   color: #ad9782;
   line-height: 1.8;
   max-width: 270px;
-}
-.audio-filename {
-  font-size: 9px;
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  color: #809076;
-  max-width: 100%;
-  overflow-wrap: anywhere;
-}
-.audio-actions {
-  display: flex;
-  gap: 15px;
-}
-.audio-actions button {
-  font-size: 9px;
 }
 @keyframes invitation-float {
   0%,

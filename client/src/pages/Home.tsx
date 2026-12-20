@@ -14,13 +14,11 @@ import {
   Music2,
   ArrowUpRight,
   Check,
-  Upload,
   Play,
   Pause,
   Expand,
   MoveHorizontal,
   Sparkles,
-  RotateCcw,
 } from "lucide-react";
 import { toast } from "sonner";
 import StudioScene from "@/components/StudioScene";
@@ -36,7 +34,6 @@ import {
   type PhotoId,
   type PhotoOverrides,
 } from "@/lib/studio";
-import { loadAudio, saveAudio } from "@/lib/audioStorage";
 
 const PHOTO_KEY = "hafsa-studio-photos-v1";
 const PHOTO_ROTATION_KEY = "hafsa-studio-photo-rotation-v1";
@@ -98,17 +95,15 @@ export default function Home() {
   const [muted, setMuted] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [musicOpen, setMusicOpen] = useState(false);
-  const [audioFile, setAudioFile] = useState<File>();
+  const [autoplayBlocked, setAutoplayBlocked] = useState(false);
   const [sharedAudioAvailable, setSharedAudioAvailable] = useState(false);
-  const sharedAudioSource =
-    !audioFile && sharedAudioAvailable ? SHARED_AUDIO_URL : undefined;
+  const sharedAudioSource = sharedAudioAvailable ? SHARED_AUDIO_URL : undefined;
   const [noteOpen, setNoteOpen] = useState(false);
   const [celebrating, setCelebrating] = useState(false);
   const [hearts, setHearts] = useState<FloatingHeart[]>([]);
   const [busy, setBusy] = useState(false);
   const [fit, setFit] = useState(false);
   const fileInput = useRef<HTMLInputElement>(null);
-  const audioInput = useRef<HTMLInputElement>(null);
   const target = useRef<PhotoId>("photo1");
   const photoBusy = useRef(false);
   const currentPhotos = useRef(photos);
@@ -126,17 +121,6 @@ export default function Home() {
       clearInterval(timer);
       timers.current.forEach(clearTimeout);
       audioContext.current?.close();
-    };
-  }, []);
-  useEffect(() => {
-    let active = true;
-    loadAudio()
-      .then(file => {
-        if (active && file) setAudioFile(file);
-      })
-      .catch(() => {});
-    return () => {
-      active = false;
     };
   }, []);
   useEffect(() => {
@@ -203,22 +187,24 @@ export default function Home() {
     return () => window.clearInterval(timer);
   }, [autoRotate, sharedPhotos.length]);
   useEffect(() => {
-    const localUrl = audioFile ? URL.createObjectURL(audioFile) : undefined;
-    const source = localUrl ?? sharedAudioSource;
-    if (!source) return;
-    const player = new Audio(source);
+    if (!sharedAudioSource) return;
+    const player = new Audio(sharedAudioSource);
     player.loop = true;
     player.volume = 0.55;
     player.muted = muted;
+    player.preload = "auto";
     audio.current = player;
-    player.onplay = () => setPlaying(true);
+    player.onplay = () => {
+      setPlaying(true);
+      setAutoplayBlocked(false);
+    };
     player.onpause = () => setPlaying(false);
+    void player.play().catch(() => setAutoplayBlocked(true));
     return () => {
       player.pause();
-      if (localUrl) URL.revokeObjectURL(localUrl);
       if (audio.current === player) audio.current = null;
     };
-  }, [audioFile, sharedAudioSource]);
+  }, [sharedAudioSource]);
   useEffect(() => {
     if (audio.current) audio.current.muted = muted;
   }, [muted]);
@@ -267,7 +253,11 @@ export default function Home() {
     if (audio.current && !playing)
       void audio.current
         .play()
-        .catch(() => toast("Tap play in the music panel to start your audio."));
+        .then(() => setAutoplayBlocked(false))
+        .catch(() => {
+          setAutoplayBlocked(true);
+          toast("Your browser blocked sound. Tap play to try again.");
+        });
   };
   const openLetter = () => {
     if (editing || opening) return;
@@ -373,26 +363,6 @@ export default function Home() {
       photoBusy.current = false;
       setBusy(false);
       if (fileInput.current) fileInput.current.value = "";
-    }
-  };
-  const uploadAudio = async (file?: File) => {
-    if (!file) return;
-    if (!file.type.startsWith("audio/")) {
-      toast.error("Please choose an audio file.");
-      return;
-    }
-    if (file.size > 30 * 1024 * 1024) {
-      toast.error("Please choose audio smaller than 30 MB.");
-      return;
-    }
-    try {
-      await saveAudio(file);
-      setAudioFile(file);
-      toast.success("Your soundtrack is saved here. Tap play to listen.");
-    } catch {
-      toast.error("Your browser could not save this audio file.");
-    } finally {
-      if (audioInput.current) audioInput.current.value = "";
     }
   };
   return (
@@ -504,14 +474,6 @@ export default function Home() {
         accept="image/jpeg,image/png,image/webp,image/avif,image/gif"
         onChange={e => void replacePhoto(e.target.files?.[0])}
       />
-      <input
-        ref={audioInput}
-        className="visually-hidden"
-        aria-label="Upload a soundtrack"
-        type="file"
-        accept="audio/*"
-        onChange={e => void uploadAudio(e.target.files?.[0])}
-      />
       {letter && (
         <LoveLetter
           days={days}
@@ -552,18 +514,10 @@ export default function Home() {
               <div className="mini-player-screen">
                 <span>OUR SOUNDTRACK</span>
                 <strong>
-                  {audioFile
-                    ? "Your Audio"
-                    : sharedAudioAvailable
-                      ? "Our Song"
-                      : "Kiss Me"}
+                  {sharedAudioAvailable ? "Our Song" : "Not uploaded"}
                 </strong>
                 <small>
-                  {audioFile
-                    ? "this browser"
-                    : sharedAudioAvailable
-                      ? "from GitHub"
-                      : "Sigger"}
+                  {sharedAudioAvailable ? "from GitHub" : "soundtrack.mp3"}
                 </small>
                 <div className="sound-bars">▂ ▅ ▃ ▆ ▂ ▄ ▆ ▃</div>
               </div>
@@ -579,7 +533,7 @@ export default function Home() {
                 aria-label={
                   playing
                     ? "Pause soundtrack"
-                    : audioFile || sharedAudioAvailable
+                    : sharedAudioAvailable
                       ? "Play soundtrack"
                       : "Play a little ding"
                 }
@@ -594,11 +548,13 @@ export default function Home() {
               <em>for us.</em>
             </h2>
             <p>
-              {audioFile
-                ? "Your browser-only audio is selected. Remove it to return to the shared song."
-                : sharedAudioAvailable
-                  ? "The GitHub soundtrack is ready for everyone. Tap play to start it."
-                  : "Add soundtrack.mp3 to client/public/audio/ and push to GitHub to share a song here."}
+              {sharedAudioAvailable
+                ? playing
+                  ? "The shared GitHub soundtrack is playing."
+                  : autoplayBlocked
+                    ? "Your browser blocked automatic sound. Tap the player to start the shared track."
+                    : "The shared track starts automatically when your browser allows it. Tap the player if it has not started."
+                : "Add client/public/audio/soundtrack.mp3 to the GitHub repository and commit it to main."}
             </p>
             <button
               className="primary-button"
@@ -606,65 +562,16 @@ export default function Home() {
             >
               Find “Kiss Me” on Spotify <ArrowUpRight size={15} />
             </button>
-            <div className="audio-upload">
-              <button
-                className="secondary-button"
-                onClick={() => audioInput.current?.click()}
-              >
-                <Upload size={14} />{" "}
-                {audioFile ? "Change local audio" : "Add local audio"}
-              </button>
-              {(audioFile || sharedAudioAvailable) && (
-                <>
-                  <span className="audio-filename">
-                    <Check size={12} />
-                    {audioFile
-                      ? `${audioFile.name} · this browser`
-                      : "soundtrack.mp3 · shared from GitHub"}
-                  </span>
-                  <div className="audio-actions">
-                    <button
-                      className="text-button"
-                      onClick={() => {
-                        if (playing) audio.current?.pause();
-                        else startAudio();
-                      }}
-                    >
-                      {playing ? <Pause size={13} /> : <Play size={13} />}{" "}
-                      {playing ? "Pause" : "Play audio"}
-                    </button>
-                    <button
-                      className="text-button"
-                      onClick={() => setMuted(!muted)}
-                    >
-                      {muted ? <VolumeX size={13} /> : <Volume2 size={13} />}{" "}
-                      {muted ? "Unmute" : "Mute"}
-                    </button>
-                    {audioFile && (
-                      <button
-                        className="text-button"
-                        onClick={async () => {
-                          try {
-                            await saveAudio();
-                            setAudioFile(undefined);
-                            setPlaying(false);
-                          } catch {
-                            toast.error("Could not remove the saved audio.");
-                          }
-                        }}
-                      >
-                        <RotateCcw size={12} /> Remove
-                      </button>
-                    )}
-                  </div>
-                </>
-              )}
+            <div className="audio-status" role="status">
+              <span>
+                {sharedAudioAvailable
+                  ? "soundtrack.mp3 · shared from GitHub"
+                  : "Waiting for soundtrack.mp3"}
+              </span>
               <small>
-                {audioFile
-                  ? "This upload stays in your browser; remove it to use the shared track."
-                  : sharedAudioAvailable
-                    ? "Shared for everyone. Tap play: browsers block audible autoplay."
-                    : "Audible playback requires a tap. Add soundtrack.mp3 to GitHub to share it."}
+                {sharedAudioAvailable
+                  ? "The track can only be changed by committing a replacement file to GitHub."
+                  : "Add the MP3 at client/public/audio/soundtrack.mp3 in GitHub. Browsers may require a tap for sound."}
               </small>
             </div>
           </div>

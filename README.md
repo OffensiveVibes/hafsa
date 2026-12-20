@@ -17,9 +17,9 @@ Scene image files live in [`client/public/images/`](client/public/images/). Uplo
 
 ## Add a shared soundtrack
 
-Upload your MP3 as `client/public/audio/soundtrack.mp3` and commit it to `main`. After Pages deploys it, the file will be available at `https://offensivevibes.github.io/hafsa/audio/soundtrack.mp3`, and the music panel will use it for everyone. The repository is public, so only upload music you have permission to share.
+The committed audio folder is [`client/public/audio/`](client/public/audio/). Add one MP3 named `soundtrack.mp3` there and commit it to `main`. After Pages deploys it, the file will be available at `https://offensivevibes.github.io/hafsa/audio/soundtrack.mp3` and will play for visitors. To change the music, commit a replacement file at the same path. There is no audio upload or soundtrack-change control on the live site. The repository is public, so only commit music you have permission to share.
 
-Browsers block audible autoplay until a visitor interacts with the page. Visitors can open **Our soundtrack** and tap **Play audio**; opening the letter also starts the track after that tap. The **Add local audio** button is a private per-browser override and does not change the shared file.
+The site attempts to start the shared soundtrack when it opens. Browsers may block audible autoplay until a visitor interacts with the page; if that happens, they can tap the music player to start it. The file itself can only be changed through a GitHub commit.
 
 ## Publish on GitHub Pages
 

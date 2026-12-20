@@ -247,20 +247,16 @@
   color: #d0beb1;
 }
 
-.audio-upload {
+.audio-status {
   border-top-color: #51434b;
 }
 
-.audio-upload > small {
-  color: #c8b7aa;
-}
-
-.audio-filename {
+.audio-status > span {
   color: #c4d0b0;
 }
 
-.audio-actions .text-button {
-  color: #e0a9a3;
+.audio-status > small {
+  color: #c8b7aa;
 }
 
 .celebration {
