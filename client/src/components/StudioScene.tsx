@@ -415,8 +415,8 @@ export default function StudioScene({
         aria-pressed={scarfBreeze}
         aria-label={
           scarfBreeze
-            ? "Turn off the breeze on the hanging scarf"
-            : "Turn on a breeze for the hanging scarf"
+            ? "Turn off the breeze on the scarf and beanie rack"
+            : "Turn on a breeze for the scarf and beanie rack"
         }
         onClick={() => setScarfBreeze(value => !value)}
         onKeyDown={event => {
@@ -427,8 +427,9 @@ export default function StudioScene({
         }}
       >
         <title>
-          A long teal scarf with sand-colored stripes hangs beside the Realest
-          Nigga poster; click to toggle a little breeze
+          A black scarf, black beanie, Spider-Man beanie, and cream-and-brown
+          beanie hang beside the Realest Nigga poster; click to toggle a little
+          breeze
         </title>
         <g className="scarf-hanger" aria-hidden="true">
           <path
@@ -457,6 +458,77 @@ export default function StudioScene({
               <path d={`M${x} 155v5`} stroke="#d5c19d" strokeWidth="2" />
             </g>
           ))}
+        </g>
+        <g className="rack-beanies" aria-hidden="true">
+          <g transform="translate(37 116)">
+            <path
+              d="M1 27C2 17 5 8 12 4C19 8 22 17 23 27Z"
+              fill="#15161a"
+              stroke="#050609"
+              strokeWidth="1"
+            />
+            <path
+              d="M1 22Q12 24 23 22L23 28Q12 30 1 28Z"
+              fill="#2b2c32"
+              stroke="#101115"
+              strokeWidth=".8"
+            />
+            <circle cx="12" cy="4" r="2.2" fill="#303137" />
+            <path
+              d="M5 13Q7 8 10 7"
+              fill="none"
+              stroke="#4b4c53"
+              strokeWidth="1"
+              strokeLinecap="round"
+            />
+          </g>
+          <g transform="translate(64 116)">
+            <path
+              d="M1 27C2 17 5 8 12 4C19 8 22 17 23 27Z"
+              fill="#bd2931"
+              stroke="#641b22"
+              strokeWidth="1"
+            />
+            <path
+              d="M1 22Q12 24 23 22L23 28Q12 30 1 28Z"
+              fill="#25538a"
+              stroke="#142d50"
+              strokeWidth=".8"
+            />
+            <path
+              d="M12 6V23M4 10L20 22M20 10L4 22M2 16H22"
+              fill="none"
+              stroke="#202331"
+              strokeWidth=".8"
+              strokeLinecap="round"
+            />
+            <path
+              d="M9.4 14.2Q10.7 12.8 12 14.2Q13.3 12.8 14.6 14.2L13.3 16.4H10.7Z"
+              fill="#f2eee8"
+            />
+          </g>
+          <g transform="translate(91 116)">
+            <path
+              d="M1 27C2 17 5 8 12 4C19 8 22 17 23 27Z"
+              fill="#e8dcc4"
+              stroke="#856249"
+              strokeWidth="1"
+            />
+            <path d="M3 18Q12 15 21 18L23 23Q12 21 1 24Z" fill="#8b6249" />
+            <path
+              d="M1 22Q12 24 23 22L23 28Q12 30 1 28Z"
+              fill="#d5c5aa"
+              stroke="#856249"
+              strokeWidth=".8"
+            />
+            <path
+              d="M6 11Q8 7 11 6"
+              fill="none"
+              stroke="#fff7e7"
+              strokeWidth="1"
+              strokeLinecap="round"
+            />
+          </g>
         </g>
         {scarfBreeze && (
           <g className="scarf-wind" aria-hidden="true">
@@ -512,9 +584,9 @@ export default function StudioScene({
         <rect
           className="scarf-focus"
           x="31"
-          y="137"
+          y="106"
           width="93"
-          height="333"
+          height="364"
           rx="10"
           fill="none"
           stroke="#f4d9ad"

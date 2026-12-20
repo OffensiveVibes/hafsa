@@ -315,6 +315,27 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
+  animation: laptop-image-fade 560ms ease-out both;
+}
+
+.laptop-screen-image {
+  animation: laptop-image-fade 560ms ease-out both;
+}
+
+@keyframes laptop-image-fade {
+  from {
+    opacity: 0.25;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .laptop-photo-preview img,
+  .laptop-screen-image {
+    animation: none;
+  }
 }
 
 .laptop-photo-empty {

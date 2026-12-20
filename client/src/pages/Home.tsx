@@ -200,6 +200,20 @@ export default function Home() {
     };
   }, []);
   useEffect(() => {
+    const preloadedImages = sharedLaptopImages.map(source => {
+      const image = new window.Image();
+      image.decoding = "async";
+      image.src = source;
+      return image;
+    });
+    return () => {
+      preloadedImages.forEach(image => {
+        image.onload = null;
+        image.onerror = null;
+      });
+    };
+  }, [sharedLaptopImages]);
+  useEffect(() => {
     if (sharedLaptopImages.length < 2) return;
     const timer = window.setInterval(
       () =>
@@ -543,22 +557,25 @@ export default function Home() {
             <div className="laptop-photo-preview">
               {visibleLaptopImage ? (
                 <img
+                  key={visibleLaptopImage}
+                  className="laptop-photo-image"
                   src={visibleLaptopImage}
-                  alt={`Laptop picture ${laptopRotationStep + 1} of ${sharedLaptopImages.length} from GitHub`}
+                  alt={`Laptop picture ${laptopRotationStep + 1} of ${sharedLaptopImages.length}`}
+                  decoding="async"
                 />
               ) : (
                 <div className="laptop-photo-empty">
                   <ImagePlus size={31} strokeWidth={1.3} />
-                  <span>Waiting for GitHub pictures</span>
+                  <span>Waiting for pictures</span>
                 </div>
               )}
             </div>
-            <p>
+            <p className="laptop-photo-count" role="status" aria-live="polite">
               {sharedLaptopImageAvailable
                 ? sharedLaptopImages.length > 1
-                  ? `Rotating through ${sharedLaptopImages.length} shared pictures from GitHub every five seconds. Add more supported image files to client/public/laptop-screen/ to include them.`
-                  : "Showing the shared picture from GitHub. Add more supported image files to client/public/laptop-screen/ to start a rotation."
-                : "No laptop pictures found. Commit supported image files to client/public/laptop-screen/ on GitHub, then wait for Pages to deploy."}
+                  ? `Picture ${laptopRotationStep + 1} of ${sharedLaptopImages.length}`
+                  : "1 picture"
+                : "No pictures available"}
             </p>
           </div>
         </StudioDialog>
@@ -595,10 +612,10 @@ export default function Home() {
               <div className="mini-player-screen">
                 <span>OUR SOUNDTRACK</span>
                 <strong>
-                  {sharedAudioAvailable ? "Our Song" : "Not uploaded"}
+                  {sharedAudioAvailable ? "Our Song" : "Unavailable"}
                 </strong>
                 <small>
-                  {sharedAudioAvailable ? "from GitHub" : "Kiss Me.mp3"}
+                  {sharedAudioAvailable ? "Kiss Me.mp3" : "Soundtrack"}
                 </small>
                 <div className="sound-bars">▂ ▅ ▃ ▆ ▂ ▄ ▆ ▃</div>
               </div>
@@ -631,11 +648,11 @@ export default function Home() {
             <p>
               {sharedAudioAvailable
                 ? playing
-                  ? "The shared GitHub soundtrack is playing."
+                  ? "The soundtrack is playing."
                   : autoplayBlocked
-                    ? "Your browser blocked automatic sound. Tap the player to start the shared track."
-                    : "The shared track starts automatically when your browser allows it. Tap the player if it has not started."
-                : "Commit client/public/audio/Kiss Me.mp3 to GitHub to add the shared track."}
+                    ? "Your browser blocked automatic sound. Tap the player to start the track."
+                    : "The track starts automatically when your browser allows it. Tap the player if it has not started."
+                : "The soundtrack is unavailable right now."}
             </p>
             <button
               className="primary-button"
@@ -645,14 +662,12 @@ export default function Home() {
             </button>
             <div className="audio-status" role="status">
               <span>
-                {sharedAudioAvailable
-                  ? "Kiss Me.mp3 · shared from GitHub"
-                  : "Waiting for Kiss Me.mp3"}
+                {sharedAudioAvailable ? "Kiss Me.mp3" : "No song loaded"}
               </span>
               <small>
                 {sharedAudioAvailable
-                  ? "The track can only be changed by committing a replacement file to GitHub."
-                  : "Add or replace client/public/audio/Kiss Me.mp3 in GitHub. Browsers may require a tap for sound."}
+                  ? "Tap the player to pause or resume."
+                  : "The player will play a little ding instead."}
               </small>
             </div>
           </div>

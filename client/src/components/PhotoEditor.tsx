@@ -137,8 +137,8 @@ export default function PhotoEditor({
         <p>
           <Info size={15} />
           <span>
-            Saved only in this browser. For photos everyone can see, add them to
-            the GitHub repository’s client/public/images folder.
+            Saved only in this browser. Your personal photo choices stay right
+            here.
           </span>
         </p>
         <button

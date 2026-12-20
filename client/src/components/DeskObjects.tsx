@@ -1404,6 +1404,8 @@ export default function DeskObjects({
             />
             {laptopImage ? (
               <image
+                key={laptopImage}
+                className="laptop-screen-image"
                 href={laptopImage}
                 x="459"
                 y="453"
@@ -1433,7 +1435,7 @@ export default function DeskObjects({
                   letterSpacing=".6"
                   fill="#a6b6b3"
                 >
-                  ADD IMAGES TO THE GITHUB LAPTOP FOLDER
+                  YOUR PICTURES HERE
                 </text>
               </g>
             )}
