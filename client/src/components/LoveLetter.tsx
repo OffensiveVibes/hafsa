@@ -57,7 +57,7 @@ export default function LoveLetter({
             well together, or be willing to at least.
           </p>
           <p>
-            I don't make compromises for my comfort for anyone, but I'm more
+            I don't make compromises for my comfort for just anyone, but I'm more
             than willing to jump into unfamiliarity with you and learn from you
             and see things the way you do.
           </p>
@@ -72,7 +72,7 @@ export default function LoveLetter({
           <h3>
             Will you be my
             <br />
-            <em>girlfriend?</em>
+            <em>Girlfriend?</em>
           </h3>
           {answer === "accepted" ? (
             <div className="already-yes">
@@ -105,10 +105,10 @@ export default function LoveLetter({
             </>
           )}
         </div>
-        <div className="letter-end">yours, in every universe.</div>
+        <div className="letter-end">The only fish in my sea.</div>
       </div>
       <div className="scroll-note">
-        <ArrowDown size={13} /> A little more of my heart below
+        <ArrowDown size={13} /> A little more of my affection below
       </div>
     </StudioDialog>
   );
