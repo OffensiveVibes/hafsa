@@ -7,6 +7,9 @@ import {
 } from "@/lib/studio";
 export default function PhotoEditor({
   photos,
+  autoRotate,
+  sharedPhotoCount,
+  onToggleRotation,
   onChoose,
   onReset,
   onResetAll,
@@ -14,6 +17,9 @@ export default function PhotoEditor({
   busy,
 }: {
   photos: PhotoOverrides;
+  autoRotate: boolean;
+  sharedPhotoCount: number;
+  onToggleRotation: () => void;
   onChoose: (id: PhotoId) => void;
   onReset: (id: PhotoId) => void;
   onResetAll: () => void;
@@ -37,6 +43,23 @@ export default function PhotoEditor({
           <em>memories.</em>
         </h2>
         <p>Change a photo below, or tap a highlighted picture in the room.</p>
+        <div className="flex items-center justify-between gap-3 rounded-lg border border-white/10 bg-white/5 p-3">
+          <div>
+            <strong className="block text-sm">Rotate all frames</strong>
+            <small className="block opacity-75">
+              {sharedPhotoCount} shared photos · cycles every 5 seconds
+            </small>
+          </div>
+          <button
+            type="button"
+            className="secondary-button"
+            aria-label={`Auto-rotate all frames: ${autoRotate ? "on" : "off"}`}
+            aria-pressed={autoRotate}
+            onClick={onToggleRotation}
+          >
+            {autoRotate ? "On" : "Off"}
+          </button>
+        </div>
       </div>
       <div className="editor-scroll">
         {["Polaroid", "Poster", "Window"].map(group => (
@@ -114,8 +137,8 @@ export default function PhotoEditor({
         <p>
           <Info size={15} />
           <span>
-            Saved only in this browser. Hafsa won’t see these changes on another
-            device. To include your photos for everyone, send them in this chat.
+            Saved only in this browser. For photos everyone can see, add them to
+            the GitHub repository’s client/public/images folder.
           </span>
         </p>
         <button

@@ -1,6 +1,7 @@
 import {
   useCallback,
   useEffect,
+  useMemo,
   useRef,
   useState,
   type MouseEvent,
@@ -30,6 +31,7 @@ import {
   daysTogether,
   nextAnswer,
   resizePhoto,
+  rotatingPhotoOverrides,
   type AnswerState,
   type PhotoId,
   type PhotoOverrides,
@@ -37,6 +39,8 @@ import {
 import { loadAudio, saveAudio } from "@/lib/audioStorage";
 
 const PHOTO_KEY = "hafsa-studio-photos-v1";
+const PHOTO_ROTATION_KEY = "hafsa-studio-photo-rotation-v1";
+const SHARED_IMAGE_FILE = /\.(?:avif|gif|jpe?g|png|webp)$/i;
 type FloatingHeart = {
   id: number;
   x: number;
@@ -61,8 +65,28 @@ function initialPhotos(): PhotoOverrides {
     return {};
   }
 }
+function initialAutoRotate(): boolean {
+  try {
+    return localStorage.getItem(PHOTO_ROTATION_KEY) !== "false";
+  } catch {
+    return true;
+  }
+}
 export default function Home() {
   const [photos, setPhotos] = useState<PhotoOverrides>(initialPhotos);
+  const [autoRotate, setAutoRotate] = useState(initialAutoRotate);
+  const [sharedPhotos, setSharedPhotos] = useState<string[]>([]);
+  const [rotationStep, setRotationStep] = useState(0);
+  const scenePhotos = useMemo(
+    () =>
+      autoRotate && sharedPhotos.length > 0
+        ? {
+            ...photos,
+            ...rotatingPhotoOverrides(sharedPhotos, rotationStep),
+          }
+        : photos,
+    [autoRotate, photos, rotationStep, sharedPhotos]
+  );
   const [editing, setEditing] = useState(
     () => window.location.hash === "#edit"
   );
@@ -111,6 +135,51 @@ export default function Home() {
       active = false;
     };
   }, []);
+  useEffect(() => {
+    let active = true;
+    void fetch(
+      `${import.meta.env.BASE_URL}images/photo-manifest.json?v=${Date.now()}`
+    )
+      .then(async response => {
+        if (!response.ok) return [];
+        const names: unknown = await response.json();
+        if (!Array.isArray(names)) return [];
+        return names
+          .filter(
+            (name): name is string =>
+              typeof name === "string" &&
+              !name.includes("/") &&
+              !name.includes("\\") &&
+              SHARED_IMAGE_FILE.test(name)
+          )
+          .map(
+            name =>
+              `${import.meta.env.BASE_URL}images/${encodeURIComponent(name)}`
+          );
+      })
+      .then(sources => {
+        if (active) setSharedPhotos(sources);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+  useEffect(() => {
+    try {
+      localStorage.setItem(PHOTO_ROTATION_KEY, String(autoRotate));
+    } catch {
+      /* Rotation still works for this session if storage is unavailable. */
+    }
+  }, [autoRotate]);
+  useEffect(() => {
+    if (!autoRotate || sharedPhotos.length < 2) return;
+    const timer = window.setInterval(
+      () => setRotationStep(step => (step + 1) % sharedPhotos.length),
+      5000
+    );
+    return () => window.clearInterval(timer);
+  }, [autoRotate, sharedPhotos.length]);
   useEffect(() => {
     if (!audioFile) return;
     const url = URL.createObjectURL(audioFile);
@@ -314,7 +383,7 @@ export default function Home() {
         >
           <div className="scene-canvas">
             <StudioScene
-              photos={photos}
+              photos={scenePhotos}
               editing={editing}
               accepted={answer === "accepted"}
               playing={playing}
@@ -379,6 +448,9 @@ export default function Home() {
       {editing && (
         <PhotoEditor
           photos={photos}
+          autoRotate={autoRotate}
+          sharedPhotoCount={sharedPhotos.length}
+          onToggleRotation={() => setAutoRotate(value => !value)}
           onChoose={choosePhoto}
           onReset={id => {
             if (photoBusy.current) return;

@@ -168,6 +168,37 @@ function vitePluginPublicPlatformConfig(): Plugin {
   };
 }
 
+const SHARED_IMAGE_DIRECTORY = path.resolve(PROJECT_ROOT, "client/public/images");
+const SHARED_IMAGE_EXTENSIONS = /\.(?:avif|gif|jpe?g|png|webp)$/i;
+
+function sharedImageFiles(): string[] {
+  return fs
+    .readdirSync(SHARED_IMAGE_DIRECTORY, { withFileTypes: true })
+    .filter(file => file.isFile() && SHARED_IMAGE_EXTENSIONS.test(file.name))
+    .map(file => file.name)
+    .sort((a, b) => a.localeCompare(b));
+}
+
+function vitePluginSharedPhotoManifest(): Plugin {
+  return {
+    name: "hafsa-shared-photo-manifest",
+    configureServer(server) {
+      server.middlewares.use("/images/photo-manifest.json", (_req, res) => {
+        res.setHeader("Content-Type", "application/json");
+        res.setHeader("Cache-Control", "no-store");
+        res.end(JSON.stringify(sharedImageFiles()));
+      });
+    },
+    generateBundle() {
+      this.emitFile({
+        type: "asset",
+        fileName: "images/photo-manifest.json",
+        source: JSON.stringify(sharedImageFiles()),
+      });
+    },
+  };
+}
+
 function vitePluginGitHubPagesNotFoundShell(): Plugin {
   return {
     name: "github-pages-not-found-shell",
@@ -185,6 +216,7 @@ function vitePluginGitHubPagesNotFoundShell(): Plugin {
 
 const plugins = [
   vitePluginPublicPlatformConfig(),
+  vitePluginSharedPhotoManifest(),
   vitePluginGitHubPagesNotFoundShell(),
   react(),
   tailwindcss(),

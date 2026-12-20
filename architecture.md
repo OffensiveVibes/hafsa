@@ -1,6 +1,6 @@
 # Architecture
 
-React 19 + TypeScript + Vite, static client only. Existing starter infrastructure is retained but no backend or database is enabled. Home composes the studio, letter, photo editor, music controls and celebratory overlays. The studio is a scalable SVG with independently clickable illustrated objects, photographic window and Polaroids. DeskObjects is a dedicated SVG component. Browser image uploads are decoded, resized with canvas and stored as JPEG data URLs in localStorage; optional audio lives in IndexedDB. No user images are sent to a server. Domain date and answer transitions have focused Vitest tests.
+React 19 + TypeScript + Vite, static client only. Existing starter infrastructure is retained but no backend or database is enabled. Home composes the studio, letter, photo editor, music controls and celebratory overlays. The studio is a scalable SVG with independently clickable illustrated objects, photographic window and Polaroids. DeskObjects is a dedicated SVG component. Browser image uploads are decoded, resized with canvas and stored as JPEG data URLs in localStorage; optional audio lives in IndexedDB. No user images are sent to a server. The Vite build generates a manifest from shared public images; a browser-local preference cycles all image frames through that catalog. Domain date, answer transitions and frame rotation have focused Vitest tests.
 
 ## Confirmed visual direction
 

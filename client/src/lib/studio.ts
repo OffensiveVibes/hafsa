@@ -44,6 +44,20 @@ export const PHOTO_SLOTS = [
 ] as const;
 export type PhotoId = (typeof PHOTO_SLOTS)[number]["id"];
 export type PhotoOverrides = Partial<Record<PhotoId, string>>;
+export function rotatingPhotoOverrides(
+  sources: string[],
+  step: number
+): PhotoOverrides {
+  if (sources.length === 0) return {};
+  const offset =
+    ((Math.trunc(step) % sources.length) + sources.length) % sources.length;
+  return Object.fromEntries(
+    PHOTO_SLOTS.map((slot, index) => [
+      slot.id,
+      sources[(offset + index) % sources.length],
+    ])
+  ) as PhotoOverrides;
+}
 export function daysTogether(now = new Date()): number {
   const parts = new Intl.DateTimeFormat("en-US", {
     timeZone: "America/New_York",

@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { daysTogether, nextAnswer, photoSource } from "./studio";
+import {
+  daysTogether,
+  nextAnswer,
+  photoSource,
+  rotatingPhotoOverrides,
+} from "./studio";
 describe("calendar-day counter", () => {
   it("shows 73 on December 18 2026", () =>
     expect(daysTogether(new Date("2026-12-18T22:00:00Z"))).toBe(73));
@@ -32,4 +37,25 @@ describe("photo overrides", () => {
     expect(photoSource("photo1", {})).toBe("/images/mountain-walk.jpg"));
   it("leaves illustrated poster artwork available by default", () =>
     expect(photoSource("spiderman", {})).toBe(""));
+  it("cycles all image frames through the shared image list", () => {
+    const first = rotatingPhotoOverrides(
+      ["one.jpg", "two.jpg", "three.jpg"],
+      0
+    );
+    const next = rotatingPhotoOverrides(["one.jpg", "two.jpg", "three.jpg"], 1);
+    expect(first).toMatchObject({
+      photo1: "one.jpg",
+      photo2: "two.jpg",
+      photo3: "three.jpg",
+      window: "one.jpg",
+      spiderman: "two.jpg",
+      dahlia: "three.jpg",
+      verse: "one.jpg",
+      print: "two.jpg",
+    });
+    expect(next.photo1).toBe("two.jpg");
+    expect(next.photo2).toBe("three.jpg");
+  });
+  it("returns no rotation overrides for an empty shared image list", () =>
+    expect(rotatingPhotoOverrides([], 0)).toEqual({}));
 });

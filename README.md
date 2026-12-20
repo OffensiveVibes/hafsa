@@ -8,11 +8,12 @@ This GitHub repository contains the studio's source code. The repository page it
 
 ## Add or replace shared photos
 
-Scene image files live in [`client/public/images/`](client/public/images/). Upload an image there in GitHub and commit the change.
+Scene image files live in [`client/public/images/`](client/public/images/). Upload an image there in GitHub and commit the change. The static build automatically catalogs supported image files (`.jpg`, `.jpeg`, `.png`, `.webp`, `.avif`, `.gif`) for the room's auto-rotation.
 
 - To replace a photo already used in the scene, keep its existing filename and extension so the current scene slot continues to find it.
-- To use a new filename, add it to [`client/src/lib/studio.ts`](client/src/lib/studio.ts) in the relevant photo-slot mapping. Scene placement and rendering are in [`client/src/components/StudioScene.tsx`](client/src/components/StudioScene.tsx).
+- New filenames are included in the rotation automatically after deployment. To make one a fixed default for a particular slot, update [`client/src/lib/studio.ts`](client/src/lib/studio.ts). Scene placement and rendering are in [`client/src/components/StudioScene.tsx`](client/src/components/StudioScene.tsx).
 - Photo changes made with the on-screen editor are saved only in that browser. They do not upload to this repository or appear on other devices.
+- The **Rotate all frames** setting in Customize Photos cycles the Polaroids, posters and window through the shared image catalog every five seconds. Its on/off choice is saved only in that browser; it is on by default for new visitors.
 
 ## Publish on GitHub Pages
 
