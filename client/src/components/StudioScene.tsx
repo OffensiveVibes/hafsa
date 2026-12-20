@@ -237,7 +237,7 @@ export default function StudioScene({
             fontWeight="700"
             letterSpacing="2"
           >
-            AMAZING YOU.
+            Realest Nigga.
           </text>
           <path d="M176 118h39v13h-39z" fill="#d8c2a0" opacity=".8" />
           {editing && <circle cx="246" cy="140" r="11" fill="#793d44" />}
@@ -322,7 +322,7 @@ export default function StudioScene({
                 fill="#f5d9ba"
                 letterSpacing="1.7"
               >
-                IN EVERY
+                IN ALL
               </text>
               <text
                 x="211"
@@ -333,7 +333,7 @@ export default function StudioScene({
                 fill="#f5d9ba"
                 letterSpacing="2"
               >
-                UNIVERSE
+                PROBABILITY
               </text>
             </>
           )}
@@ -548,7 +548,7 @@ export default function StudioScene({
         fill="#baa097"
         transform="rotate(-4 582 371)"
       >
-        our little corner of the universe
+        this quiet corner of the universe
       </text>
       <g filter="url(#desk-shadow)">
         <path
