@@ -1,9 +1,7 @@
 # Shared soundtrack
 
-Add the site's shared MP3 in this folder as `soundtrack.mp3`, so the full repository path is:
+The site's shared MP3 is `Kiss Me.mp3` in this folder:
 
-`client/public/audio/soundtrack.mp3`
+`client/public/audio/Kiss Me.mp3`
 
-Commit the file to `main`; GitHub Pages publishes it at `/hafsa/audio/soundtrack.mp3`. To replace the song, commit a new MP3 at the same path. The live site has no audio upload or soundtrack-change option.
-
-The site tries to autoplay the committed track on page load. Browsers may block audible autoplay, in which case a visitor must tap the on-page music player. Only commit audio you have permission to share in this public repository.
+Commit a replacement file at the same path on `main` to change the music. The live site has no audio upload or soundtrack-change option. The site attempts to autoplay this track when opened; browsers may block audible autoplay until a visitor taps the desk's blue MP3 player. Only commit audio you have permission to share in this public repository.

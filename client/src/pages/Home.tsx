@@ -11,7 +11,6 @@ import {
   Heart,
   Volume2,
   VolumeX,
-  Music2,
   ArrowUpRight,
   Check,
   Play,
@@ -37,7 +36,7 @@ import {
 
 const PHOTO_KEY = "hafsa-studio-photos-v1";
 const PHOTO_ROTATION_KEY = "hafsa-studio-photo-rotation-v1";
-const SHARED_AUDIO_URL = `${import.meta.env.BASE_URL}audio/soundtrack.mp3`;
+const SHARED_AUDIO_URL = `${import.meta.env.BASE_URL}audio/Kiss%20Me.mp3`;
 const SHARED_IMAGE_FILE = /\.(?:avif|gif|jpe?g|png|webp)$/i;
 type FloatingHeart = {
   id: number;
@@ -307,6 +306,11 @@ export default function Home() {
   };
   const handleObject = (id: string, e: MouseEvent<SVGGElement>) => {
     if (editing) return;
+    if (id === "mp3") {
+      ding();
+      setMusicOpen(true);
+      return;
+    }
     if (answer !== "accepted") {
       toast("A little letter is waiting for you first.", {
         id: "open-first",
@@ -322,10 +326,6 @@ export default function Home() {
     );
     if (id === "celsius") setNoteOpen(true);
     if (id === "phone") spotify("Whatever She Wants Bryson Tiller");
-    if (id === "mp3") {
-      ding();
-      setMusicOpen(true);
-    }
     if (id === "lamp") toast("A little light, just for you.", { id: "lamp" });
   };
   const choosePhoto = (id: PhotoId) => {
@@ -407,26 +407,6 @@ export default function Home() {
           title={muted ? "Unmute sounds" : "Mute sounds"}
         >
           {muted ? <VolumeX size={17} /> : <Volume2 size={17} />}
-        </button>
-        <button
-          className={`scene-control ${playing ? "is-playing" : ""}`}
-          onClick={() => {
-            ding();
-            setMusicOpen(true);
-          }}
-          aria-label="Open music controls"
-          title="Our soundtrack"
-        >
-          <Music2 size={17} />
-        </button>
-        <button
-          className={`scene-control ${editing ? "active" : ""}`}
-          onClick={() => setEditing(!editing)}
-          aria-label="Customize photos"
-          title="Customize photos"
-          aria-pressed={editing}
-        >
-          <Camera size={17} />
         </button>
         <button
           className="scene-control"
@@ -517,7 +497,7 @@ export default function Home() {
                   {sharedAudioAvailable ? "Our Song" : "Not uploaded"}
                 </strong>
                 <small>
-                  {sharedAudioAvailable ? "from GitHub" : "soundtrack.mp3"}
+                  {sharedAudioAvailable ? "from GitHub" : "Kiss Me.mp3"}
                 </small>
                 <div className="sound-bars">▂ ▅ ▃ ▆ ▂ ▄ ▆ ▃</div>
               </div>
@@ -554,7 +534,7 @@ export default function Home() {
                   : autoplayBlocked
                     ? "Your browser blocked automatic sound. Tap the player to start the shared track."
                     : "The shared track starts automatically when your browser allows it. Tap the player if it has not started."
-                : "Add client/public/audio/soundtrack.mp3 to the GitHub repository and commit it to main."}
+                : "Commit client/public/audio/Kiss Me.mp3 to GitHub to add the shared track."}
             </p>
             <button
               className="primary-button"
@@ -565,13 +545,13 @@ export default function Home() {
             <div className="audio-status" role="status">
               <span>
                 {sharedAudioAvailable
-                  ? "soundtrack.mp3 · shared from GitHub"
-                  : "Waiting for soundtrack.mp3"}
+                  ? "Kiss Me.mp3 · shared from GitHub"
+                  : "Waiting for Kiss Me.mp3"}
               </span>
               <small>
                 {sharedAudioAvailable
                   ? "The track can only be changed by committing a replacement file to GitHub."
-                  : "Add the MP3 at client/public/audio/soundtrack.mp3 in GitHub. Browsers may require a tap for sound."}
+                  : "Add or replace client/public/audio/Kiss Me.mp3 in GitHub. Browsers may require a tap for sound."}
               </small>
             </div>
           </div>
