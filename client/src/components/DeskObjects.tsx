@@ -484,10 +484,10 @@ export default function DeskObjects({
       <g
         {...interactive(
           "pencils",
-          "Choose a pencil from the ceramic pencil cup"
+          "Choose a lesbian pride-colored pencil from the ceramic cup"
         )}
       >
-        <title>Four sharpened colored pencils in a celadon ceramic cup</title>
+        <title>Four sharpened pencils in lesbian pride flag colors</title>
         <ellipse
           cx="283"
           cy="556"
@@ -501,47 +501,47 @@ export default function DeskObjects({
         <g strokeWidth="0.65" strokeLinejoin="round">
           <path
             d="M270 523L264 485L266 477L270 484L276 522Z"
-            fill="#e2af74"
-            stroke="#ab8055"
+            fill="#d52d00"
+            stroke="#a92200"
           />
           <path d="M264 485L266 477L270 484Z" fill="#f1d8ae" stroke="none" />
           <path
             d="M265.1 480.4L266 477L267.8 480.2"
-            fill="#aa6556"
+            fill="#9e2115"
             stroke="none"
           />
-          <path d="M266 486L272 521" stroke="#f4ce91" />
+          <path d="M266 486L272 521" stroke="#f5a28a" />
           <path
             d="M278 522L277 484L279.7 477L282 484L283 522Z"
-            fill="#739390"
-            stroke="#52736d"
+            fill="#ef7627"
+            stroke="#bd5a19"
           />
           <path d="M277 484L279.7 477L282 484Z" fill="#ead1aa" stroke="none" />
           <path
             d="M278.5 480L279.7 477L280.7 480"
-            fill="#4c6f6a"
+            fill="#d45d12"
             stroke="none"
           />
-          <path d="M279 486L280 520" stroke="#a9bdb0" />
+          <path d="M279 486L280 520" stroke="#ffbd84" />
           <path
             d="M285 522L288 485L291.2 479L293 486L290 522Z"
-            fill="#b16c72"
-            stroke="#8b515f"
+            fill="#d162a4"
+            stroke="#9e477f"
           />
           <path d="M288 485L291.2 479L293 486Z" fill="#efd8b4" stroke="none" />
           <path
             d="M289.6 482L291.2 479L292 482.4"
-            fill="#a25465"
+            fill="#8a3b69"
             stroke="none"
           />
-          <path d="M289.5 488L287 521" stroke="#d7a0a0" />
+          <path d="M289.5 488L287 521" stroke="#f0a5cf" />
           <path
             d="M292 524L299 492L303 486L303.5 493L297 525Z"
-            fill="#7b8eb3"
-            stroke="#526b8d"
+            fill="#fff8f2"
+            stroke="#c9bac4"
           />
           <path d="M299 492L303 486L303.5 493Z" fill="#efd7b2" stroke="none" />
-          <path d="M301 489L303 486L303.3 489.7" fill="#526988" stroke="none" />
+          <path d="M301 489L303 486L303.3 489.7" fill="#c2a7b6" stroke="none" />
         </g>
         <path
           d="M264 510L268 548Q282 559 297 548L300 510Q283 519 264 510Z"
