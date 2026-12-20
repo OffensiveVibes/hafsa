@@ -167,8 +167,9 @@ export default function Home() {
           .get("content-type")
           ?.split(";")[0]
           .toLowerCase();
-        if (active)
-          setSharedAudioAvailable(response.ok && contentType === "audio/mpeg");
+        const isMp3 =
+          contentType === "audio/mpeg" || contentType === "audio/mp3";
+        if (active) setSharedAudioAvailable(response.ok && isMp3);
       })
       .catch(() => {
         if (active) setSharedAudioAvailable(false);
