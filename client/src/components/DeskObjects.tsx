@@ -325,8 +325,11 @@ export default function DeskObjects({
         />
       </g>
 
-      <g {...interactive("plant", "Visit the little terracotta plant")}>
-        <title>A leafy peperomia in a softly worn terracotta pot</title>
+      <g {...interactive("plant", "Visit the blue lily and dahlia")}>
+        <title>
+          A blue lily and a red, blue, and white dahlia growing in one
+          terracotta pot
+        </title>
         <ellipse
           cx="208"
           cy="558"
@@ -337,46 +340,92 @@ export default function DeskObjects({
           filter={paint("soft-shadow")}
         />
         <path
-          d="M204 529Q196 495 201 460M206 527Q214 490 229 468M202 525Q185 503 179 484M207 524Q229 509 234 491"
+          d="M203 522C200 505 195 487 190 475M211 522C216 505 222 488 225 476M201 510Q191 500 181 498M211 512Q223 504 234 500"
           fill="none"
           stroke="#657951"
           strokeWidth="2.2"
           strokeLinecap="round"
         />
         <path
-          d="M201 486C184 485 174 472 179 459C195 458 205 471 201 486Z"
+          d="M201 510C188 515 180 507 181 499C192 495 201 501 201 510Z"
           fill={paint("leaf")}
         />
         <path
-          d="M201 471C193 460 199 451 208 451C218 463 211 474 201 478Z"
+          d="M211 509C212 497 222 491 232 496C230 506 221 512 211 509Z"
           fill={paint("leaf-dark")}
         />
         <path
-          d="M211 491C207 475 219 460 233 463C235 479 225 489 211 491Z"
+          d="M207 519C195 524 186 519 185 511C196 507 205 512 207 519Z"
           fill={paint("leaf")}
         />
         <path
-          d="M193 507C177 509 167 499 170 488C184 483 196 491 193 507Z"
+          d="M212 519C218 510 228 509 235 514C231 522 220 524 212 519Z"
           fill={paint("leaf-dark")}
-        />
-        <path
-          d="M204 510C191 502 191 487 199 482C211 487 215 500 204 510Z"
-          fill={paint("leaf")}
-        />
-        <path
-          d="M217 514C215 498 229 487 241 491C243 506 230 517 217 514Z"
-          fill={paint("leaf-dark")}
-        />
-        <path
-          d="M208 520C210 507 220 501 228 505C227 517 219 523 208 520Z"
-          fill={paint("leaf")}
-        />
-        <path
-          d="M202 518C185 521 177 514 179 504C192 501 201 507 202 518Z"
-          fill={paint("leaf")}
         />
         <g fill="none" stroke="#c3c99a" strokeWidth="0.65" opacity="0.65">
-          <path d="M200 483Q192 471 181 462M203 473L207 455M214 487L230 467M191 503L174 491M204 506L200 486M220 510L238 494M198 515L182 507" />
+          <path d="M198 507L183 500M214 507L230 499M202 516L188 512M215 518L232 515" />
+        </g>
+        <g transform="translate(190 459)">
+          {Array.from({ length: 6 }, (_, index) => (
+            <path
+              key={`lily-petal-${index}`}
+              d="M0 2C-4 -1 -6 -9 0 -17C6 -9 4 -1 0 2Z"
+              transform={`rotate(${index * 60})`}
+              fill={index % 2 === 0 ? "#7899e8" : "#526fc5"}
+              stroke="#405b9f"
+              strokeWidth="0.55"
+            />
+          ))}
+          <g
+            fill="none"
+            stroke="#f2dda1"
+            strokeWidth="0.75"
+            strokeLinecap="round"
+          >
+            <path d="M0 1L0 -5M0 1L-3 -4M0 1L3 -4" />
+          </g>
+          <circle cx="0" cy="0" r="2.3" fill="#f3ce79" />
+        </g>
+        <g transform="translate(225 463)">
+          <g stroke="#614354" strokeWidth="0.45" strokeOpacity="0.45">
+            {Array.from({ length: 12 }, (_, index) => (
+              <path
+                key={`dahlia-outer-petal-${index}`}
+                d="M0 1C-2 -1 -3 -6 0 -11C3 -6 2 -1 0 1Z"
+                transform={`rotate(${index * 30})`}
+                fill={
+                  index % 3 === 0
+                    ? "#d6536a"
+                    : index % 3 === 1
+                      ? "#5978c8"
+                      : "#fff4ec"
+                }
+              />
+            ))}
+          </g>
+          <g
+            transform="scale(0.58) rotate(18)"
+            stroke="#614354"
+            strokeWidth="0.6"
+            strokeOpacity="0.42"
+          >
+            {Array.from({ length: 9 }, (_, index) => (
+              <path
+                key={`dahlia-inner-petal-${index}`}
+                d="M0 1C-2 -1 -3 -6 0 -11C3 -6 2 -1 0 1Z"
+                transform={`rotate(${index * 40})`}
+                fill={
+                  index % 3 === 0
+                    ? "#fff8f0"
+                    : index % 3 === 1
+                      ? "#e56b78"
+                      : "#718bd0"
+                }
+              />
+            ))}
+          </g>
+          <circle cx="0" cy="0" r="2.5" fill="#f3d184" />
+          <circle cx="0" cy="0" r="1" fill="#9c5f6b" />
         </g>
         <path
           d="M185 525L191 551Q207 561 224 552L230 525Z"
@@ -422,9 +471,9 @@ export default function DeskObjects({
         <rect
           className="object-focus"
           x="164"
-          y="445"
+          y="438"
           width="84"
-          height="119"
+          height="126"
           rx="15"
           fill="none"
           stroke="#fff1cc"

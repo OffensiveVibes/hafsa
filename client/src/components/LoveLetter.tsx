@@ -29,7 +29,7 @@ export default function LoveLetter({
           <em>Hafsa.</em>
         </h2>
         <div className="letter-date">
-          OCTOBER 6, 2026 — {days} DAYS & COUNTING
+          OCTOBER 5, 2026 — {days} DAYS & COUNTING
         </div>
         <div className="letter-body">
           <p>
@@ -57,9 +57,9 @@ export default function LoveLetter({
             well together, or be willing to at least.
           </p>
           <p>
-            I don't make compromises for my comfort for just anyone, but I'm more
-            than willing to jump into unfamiliarity with you and learn from you
-            and see things the way you do.
+            I don't make compromises for my comfort for just anyone, but I'm
+            more than willing to jump into unfamiliarity with you and learn from
+            you and see things the way you do.
           </p>
           <p>
             You're just the sweetest woman out there, and I've fallen headfirst

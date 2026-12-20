@@ -6,16 +6,16 @@ import {
   rotatingPhotoOverrides,
 } from "./studio";
 describe("calendar-day counter", () => {
-  it("shows 73 on December 18 2026", () =>
-    expect(daysTogether(new Date("2026-12-18T22:00:00Z"))).toBe(73));
+  it("shows 74 on December 18 2026", () =>
+    expect(daysTogether(new Date("2026-12-18T22:00:00Z"))).toBe(74));
   it("increments at New York midnight, not UTC midnight", () => {
-    expect(daysTogether(new Date("2026-12-19T04:59:59Z"))).toBe(73);
-    expect(daysTogether(new Date("2026-12-19T05:00:00Z"))).toBe(74);
+    expect(daysTogether(new Date("2026-12-19T04:59:59Z"))).toBe(74);
+    expect(daysTogether(new Date("2026-12-19T05:00:00Z"))).toBe(75);
   });
   it("handles daylight saving and leap years by calendar dates", () => {
-    expect(daysTogether(new Date("2026-10-06T16:00:00Z"))).toBe(0);
+    expect(daysTogether(new Date("2026-10-06T16:00:00Z"))).toBe(1);
     expect(daysTogether(new Date("2026-10-05T16:00:00Z"))).toBe(0);
-    expect(daysTogether(new Date("2027-03-14T16:00:00Z"))).toBe(159);
+    expect(daysTogether(new Date("2027-03-14T16:00:00Z"))).toBe(160);
   });
 });
 describe("letter answers", () => {

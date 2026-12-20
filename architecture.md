@@ -4,7 +4,7 @@ React 19 + TypeScript + Vite, static client only. Existing starter infrastructur
 
 ## Confirmed visual direction
 
-An edge-to-edge night-time art-studio diorama with charcoal/slate walls, walnut furniture, muted burgundy curtains, warm amber string lights and a gentle desk-lamp pool. There is no outer website canvas, header, hero, card, counter strip or footer. Objects remain miniature and shaded with highlights, beveled edges and local cast shadows. The tabletop is separated from the floor by its front lip, drawers and legs. Small Polaroids stay clipped to the bowed cord.
+An edge-to-edge night-time art-studio diorama with charcoal/slate walls, walnut furniture, muted burgundy curtains, warm amber string lights and a gentle desk-lamp pool. There is no outer website canvas, header, hero, card, counter strip or footer. Objects remain miniature and shaded with highlights, beveled edges and local cast shadows. One terracotta pot on the desk holds a blue lily beside a red, blue, and white dahlia. The tabletop is separated from the floor by its front lip, drawers and legs. Small Polaroids stay clipped to the bowed cord.
 
 Typography: Cormorant Garamond for letter headings, DM Sans for controls, Caveat for in-scene handwritten accents. Dark stationery dialogs use warm cream type and dusty-rose accents. A tiny floating group provides camera, music, mute and fit-room controls; it is not a page navigation header. A fixed radial vignette darkens all screen corners and has pointer-events:none, below controls, editor and dialogs.
 

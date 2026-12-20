@@ -71,7 +71,7 @@ export function daysTogether(now = new Date()): number {
     0,
     Math.round(
       (Date.UTC(part("year"), part("month") - 1, part("day")) -
-        Date.UTC(2026, 9, 6)) /
+        Date.UTC(2026, 9, 5)) /
         86400000
     )
   );
