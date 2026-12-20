@@ -4,13 +4,15 @@ import { AlertCircle, Home } from "lucide-react";
 import { useEffect } from "react";
 import { useLocation } from "wouter";
 
-// Hosting answers this path with HTTP 404 while still serving the app.
-const NOT_FOUND_PATH = "/404";
+// Keep full-page not-found navigation within the deployed app base (e.g. /hafsa/ on Pages).
+const APP_BASE_PATH = import.meta.env.BASE_URL.replace(/\/$/, "");
+const NOT_FOUND_ROUTE = "/404";
+const NOT_FOUND_PATH = `${APP_BASE_PATH}${NOT_FOUND_ROUTE}`;
 
 // Render for unknown routes and for items the server confirmed missing (e.g. `/page/:id`).
 // The redirect is irreversible: never render while loading, on other errors, or before auth resolves.
 export default function NotFound() {
-  const [, setLocation] = useLocation();
+  const [location, setLocation] = useLocation();
 
   useEffect(() => {
     const robots = document.createElement("meta");
@@ -19,12 +21,12 @@ export default function NotFound() {
     document.head.appendChild(robots);
 
     // Full-page navigation: a client-side route change sends no request, so no 404 status.
-    if (window.location.pathname.replace(/\/$/, "") !== NOT_FOUND_PATH) {
+    if (location.replace(/\/$/, "") !== NOT_FOUND_ROUTE) {
       window.location.replace(NOT_FOUND_PATH);
     }
 
     return () => robots.remove();
-  }, []);
+  }, [location]);
 
   const handleGoHome = () => {
     setLocation("/");

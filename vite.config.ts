@@ -168,7 +168,29 @@ function vitePluginPublicPlatformConfig(): Plugin {
   };
 }
 
-const plugins = [vitePluginPublicPlatformConfig(), react(), tailwindcss(), jsxLocPlugin(), vitePluginManusDebugCollector()];
+function vitePluginGitHubPagesNotFoundShell(): Plugin {
+  return {
+    name: "github-pages-not-found-shell",
+    closeBundle() {
+      if (process.env.GITHUB_PAGES !== "true") return;
+
+      const outputDirectory = path.resolve(PROJECT_ROOT, "dist/public");
+      fs.copyFileSync(
+        path.join(outputDirectory, "index.html"),
+        path.join(outputDirectory, "404.html")
+      );
+    },
+  };
+}
+
+const plugins = [
+  vitePluginPublicPlatformConfig(),
+  vitePluginGitHubPagesNotFoundShell(),
+  react(),
+  tailwindcss(),
+  jsxLocPlugin(),
+  vitePluginManusDebugCollector(),
+];
 
 export default defineConfig({
   base: process.env.GITHUB_PAGES === "true" ? "/hafsa/" : "/",
