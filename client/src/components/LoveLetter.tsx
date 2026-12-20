@@ -76,7 +76,7 @@ export default function LoveLetter({
           </h3>
           {answer === "accepted" ? (
             <div className="already-yes">
-              <Heart size={19} fill="currentColor" /> My favorite yes.{" "}
+              <Heart size={19} fill="currentColor" /> TEEEHEEEE.{" "}
               <button className="text-button" onClick={onClose}>
                 Back to our little world
               </button>
