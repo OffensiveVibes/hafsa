@@ -15,6 +15,12 @@ Scene image files live in [`client/public/images/`](client/public/images/). Uplo
 - Photo changes made with the on-screen editor are saved only in that browser. They do not upload to this repository or appear on other devices.
 - The **Rotate all frames** setting in Customize Photos cycles the Polaroids, posters and window through the shared image catalog every five seconds. Its on/off choice is saved only in that browser; it is on by default for new visitors.
 
+## Add a shared soundtrack
+
+Upload your MP3 as `client/public/audio/soundtrack.mp3` and commit it to `main`. After Pages deploys it, the file will be available at `https://offensivevibes.github.io/hafsa/audio/soundtrack.mp3`, and the music panel will use it for everyone. The repository is public, so only upload music you have permission to share.
+
+Browsers block audible autoplay until a visitor interacts with the page. Visitors can open **Our soundtrack** and tap **Play audio**; opening the letter also starts the track after that tap. The **Add local audio** button is a private per-browser override and does not change the shared file.
+
 ## Publish on GitHub Pages
 
 The live GitHub Pages site is [offensivevibes.github.io/hafsa](https://offensivevibes.github.io/hafsa/). Once the Pages workflow is enabled, commits to `main` automatically build and deploy the site. Check the repository's **Actions** tab if a deployment does not complete.

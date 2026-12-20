@@ -40,6 +40,7 @@ import { loadAudio, saveAudio } from "@/lib/audioStorage";
 
 const PHOTO_KEY = "hafsa-studio-photos-v1";
 const PHOTO_ROTATION_KEY = "hafsa-studio-photo-rotation-v1";
+const SHARED_AUDIO_URL = `${import.meta.env.BASE_URL}audio/soundtrack.mp3`;
 const SHARED_IMAGE_FILE = /\.(?:avif|gif|jpe?g|png|webp)$/i;
 type FloatingHeart = {
   id: number;
@@ -98,6 +99,9 @@ export default function Home() {
   const [playing, setPlaying] = useState(false);
   const [musicOpen, setMusicOpen] = useState(false);
   const [audioFile, setAudioFile] = useState<File>();
+  const [sharedAudioAvailable, setSharedAudioAvailable] = useState(false);
+  const sharedAudioSource =
+    !audioFile && sharedAudioAvailable ? SHARED_AUDIO_URL : undefined;
   const [noteOpen, setNoteOpen] = useState(false);
   const [celebrating, setCelebrating] = useState(false);
   const [hearts, setHearts] = useState<FloatingHeart[]>([]);
@@ -173,6 +177,24 @@ export default function Home() {
     }
   }, [autoRotate]);
   useEffect(() => {
+    let active = true;
+    void fetch(SHARED_AUDIO_URL, { method: "HEAD", cache: "no-store" })
+      .then(response => {
+        const contentType = response.headers
+          .get("content-type")
+          ?.split(";")[0]
+          .toLowerCase();
+        if (active)
+          setSharedAudioAvailable(response.ok && contentType === "audio/mpeg");
+      })
+      .catch(() => {
+        if (active) setSharedAudioAvailable(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+  useEffect(() => {
     if (!autoRotate || sharedPhotos.length < 2) return;
     const timer = window.setInterval(
       () => setRotationStep(step => (step + 1) % sharedPhotos.length),
@@ -181,9 +203,10 @@ export default function Home() {
     return () => window.clearInterval(timer);
   }, [autoRotate, sharedPhotos.length]);
   useEffect(() => {
-    if (!audioFile) return;
-    const url = URL.createObjectURL(audioFile);
-    const player = new Audio(url);
+    const localUrl = audioFile ? URL.createObjectURL(audioFile) : undefined;
+    const source = localUrl ?? sharedAudioSource;
+    if (!source) return;
+    const player = new Audio(source);
     player.loop = true;
     player.volume = 0.55;
     player.muted = muted;
@@ -192,10 +215,10 @@ export default function Home() {
     player.onpause = () => setPlaying(false);
     return () => {
       player.pause();
-      URL.revokeObjectURL(url);
-      audio.current = null;
+      if (localUrl) URL.revokeObjectURL(localUrl);
+      if (audio.current === player) audio.current = null;
     };
-  }, [audioFile]);
+  }, [audioFile, sharedAudioSource]);
   useEffect(() => {
     if (audio.current) audio.current.muted = muted;
   }, [muted]);
@@ -528,8 +551,20 @@ export default function Home() {
             <div className="mini-player">
               <div className="mini-player-screen">
                 <span>OUR SOUNDTRACK</span>
-                <strong>Kiss Me</strong>
-                <small>Sigger</small>
+                <strong>
+                  {audioFile
+                    ? "Your Audio"
+                    : sharedAudioAvailable
+                      ? "Our Song"
+                      : "Kiss Me"}
+                </strong>
+                <small>
+                  {audioFile
+                    ? "this browser"
+                    : sharedAudioAvailable
+                      ? "from GitHub"
+                      : "Sigger"}
+                </small>
                 <div className="sound-bars">▂ ▅ ▃ ▆ ▂ ▄ ▆ ▃</div>
               </div>
               <button
@@ -543,9 +578,9 @@ export default function Home() {
                 }}
                 aria-label={
                   playing
-                    ? "Pause uploaded audio"
-                    : audioFile
-                      ? "Play uploaded audio"
+                    ? "Pause soundtrack"
+                    : audioFile || sharedAudioAvailable
+                      ? "Play soundtrack"
                       : "Play a little ding"
                 }
               >
@@ -559,8 +594,11 @@ export default function Home() {
               <em>for us.</em>
             </h2>
             <p>
-              The actual song isn’t bundled here. Open it on Spotify, or add
-              your own audio file to play in this room.
+              {audioFile
+                ? "Your browser-only audio is selected. Remove it to return to the shared song."
+                : sharedAudioAvailable
+                  ? "The GitHub soundtrack is ready for everyone. Tap play to start it."
+                  : "Add soundtrack.mp3 to client/public/audio/ and push to GitHub to share a song here."}
             </p>
             <button
               className="primary-button"
@@ -574,13 +612,15 @@ export default function Home() {
                 onClick={() => audioInput.current?.click()}
               >
                 <Upload size={14} />{" "}
-                {audioFile ? "Change audio file" : "Add your audio file"}
+                {audioFile ? "Change local audio" : "Add local audio"}
               </button>
-              {audioFile && (
+              {(audioFile || sharedAudioAvailable) && (
                 <>
                   <span className="audio-filename">
                     <Check size={12} />
-                    {audioFile.name}
+                    {audioFile
+                      ? `${audioFile.name} · this browser`
+                      : "soundtrack.mp3 · shared from GitHub"}
                   </span>
                   <div className="audio-actions">
                     <button
@@ -600,26 +640,31 @@ export default function Home() {
                       {muted ? <VolumeX size={13} /> : <Volume2 size={13} />}{" "}
                       {muted ? "Unmute" : "Mute"}
                     </button>
-                    <button
-                      className="text-button"
-                      onClick={async () => {
-                        try {
-                          await saveAudio();
-                          setAudioFile(undefined);
-                          setPlaying(false);
-                        } catch {
-                          toast.error("Could not remove the saved audio.");
-                        }
-                      }}
-                    >
-                      <RotateCcw size={12} /> Remove
-                    </button>
+                    {audioFile && (
+                      <button
+                        className="text-button"
+                        onClick={async () => {
+                          try {
+                            await saveAudio();
+                            setAudioFile(undefined);
+                            setPlaying(false);
+                          } catch {
+                            toast.error("Could not remove the saved audio.");
+                          }
+                        }}
+                      >
+                        <RotateCcw size={12} /> Remove
+                      </button>
+                    )}
                   </div>
                 </>
               )}
               <small>
-                Audio stays in this browser. It starts after a tap, not
-                automatically on arrival.
+                {audioFile
+                  ? "This upload stays in your browser; remove it to use the shared track."
+                  : sharedAudioAvailable
+                    ? "Shared for everyone. Tap play: browsers block audible autoplay."
+                    : "Audible playback requires a tap. Add soundtrack.mp3 to GitHub to share it."}
               </small>
             </div>
           </div>
