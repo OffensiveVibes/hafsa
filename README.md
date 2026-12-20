@@ -14,7 +14,11 @@ Scene image files live in [`client/public/images/`](client/public/images/). Uplo
 - To use a new filename, add it to [`client/src/lib/studio.ts`](client/src/lib/studio.ts) in the relevant photo-slot mapping. Scene placement and rendering are in [`client/src/components/StudioScene.tsx`](client/src/components/StudioScene.tsx).
 - Photo changes made with the on-screen editor are saved only in that browser. They do not upload to this repository or appear on other devices.
 
-After committing shared image changes, publish the updated project from Manus to update the live site. A GitHub commit alone does not deploy the website.
+## Publish on GitHub Pages
+
+The live GitHub Pages site is [offensivevibes.github.io/hafsa](https://offensivevibes.github.io/hafsa/). Once the Pages workflow is enabled, commits to `main` automatically build and deploy the site. Check the repository's **Actions** tab if a deployment does not complete.
+
+The separately hosted Manus version is not updated by a GitHub Pages deployment.
 
 ## Run and verify locally
 

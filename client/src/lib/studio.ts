@@ -1,28 +1,31 @@
 export type AnswerState = "unanswered" | "try-again" | "accepted";
+const publicImage = (path: string) =>
+  `${import.meta.env.BASE_URL}${path.replace(/^\/+/, "")}`;
+
 export const PHOTO_SLOTS = [
   {
     id: "photo1",
     name: "Our little moments",
     type: "Polaroid",
-    src: "/images/mountain-walk.jpg",
+    src: publicImage("/images/mountain-walk.jpg"),
   },
   {
     id: "photo2",
     name: "The softest things",
     type: "Polaroid",
-    src: "/images/dahlia.jpg",
+    src: publicImage("/images/dahlia.jpg"),
   },
   {
     id: "photo3",
     name: "More sunsets with you",
     type: "Polaroid",
-    src: "/images/sunset.jpg",
+    src: publicImage("/images/sunset.jpg"),
   },
   {
     id: "window",
     name: "Stone Mountain view",
     type: "Window",
-    src: "/images/stone-mountain.jpg",
+    src: publicImage("/images/stone-mountain.jpg"),
   },
   {
     id: "spiderman",
@@ -34,7 +37,7 @@ export const PHOTO_SLOTS = [
     id: "dahlia",
     name: "Dahlia study",
     type: "Poster",
-    src: "/images/dahlia.jpg",
+    src: publicImage("/images/dahlia.jpg"),
   },
   { id: "verse", name: "Into the Spider-Verse", type: "Poster", src: "" },
   { id: "print", name: "Masha’Allah print", type: "Poster", src: "" },
