@@ -458,13 +458,13 @@ p {
   transform: translate(-198px, 26px) scale(0.5);
 }
 .perfume-drawer,
-.window-scarf {
+.wall-scarf {
   cursor: pointer;
   outline: none;
   -webkit-tap-highlight-color: transparent;
 }
 .perfume-drawer:hover,
-.window-scarf:hover {
+.wall-scarf:hover {
   filter: brightness(1.06);
 }
 .perfume-drawer .drawer-face {
@@ -484,22 +484,22 @@ p {
   transition-delay: 0.08s;
 }
 .perfume-drawer .drawer-focus,
-.window-scarf .scarf-focus {
+.wall-scarf .scarf-focus {
   opacity: 0;
   pointer-events: none;
 }
 .perfume-drawer:focus-visible .drawer-focus,
-.window-scarf:focus-visible .scarf-focus {
+.wall-scarf:focus-visible .scarf-focus {
   opacity: 1;
 }
-.window-scarf .scarf-tail {
+.wall-scarf .scarf-cloth {
   transform-box: fill-box;
-  transform-origin: 10% 20%;
+  transform-origin: 50% 0;
 }
-.window-scarf.breeze-on .scarf-tail {
+.wall-scarf.breeze-on .scarf-cloth {
   animation: scarf-breeze 2.1s ease-in-out infinite;
 }
-.window-scarf .scarf-wind {
+.wall-scarf .scarf-wind {
   fill: none;
   stroke: #dac7b0;
   stroke-width: 1.5;

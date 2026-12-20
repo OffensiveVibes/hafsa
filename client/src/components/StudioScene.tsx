@@ -407,6 +407,119 @@ export default function StudioScene({
           )}
         </g>
       </g>
+      <g
+        className={`wall-scarf ${scarfBreeze ? "breeze-on" : ""}`}
+        role="button"
+        tabIndex={0}
+        aria-pressed={scarfBreeze}
+        aria-label={
+          scarfBreeze
+            ? "Turn off the breeze on the hanging scarf"
+            : "Turn on a breeze for the hanging scarf"
+        }
+        onClick={() => setScarfBreeze(value => !value)}
+        onKeyDown={event => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            setScarfBreeze(value => !value);
+          }
+        }}
+      >
+        <title>
+          A long teal scarf with sand-colored stripes hangs beside the Realest
+          Nigga poster; click to toggle a little breeze
+        </title>
+        <g className="scarf-hanger" aria-hidden="true">
+          <path
+            d="M35 148H117"
+            stroke="#594943"
+            strokeWidth="5"
+            strokeLinecap="round"
+          />
+          <path
+            d="M35 146H117"
+            stroke="#c9a675"
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
+          {[42, 59, 76, 93, 110].map(x => (
+            <g key={x}>
+              <path d={`M${x} 148v9`} stroke="#95785b" strokeWidth="1.5" />
+              <rect
+                x={x - 3}
+                y="142"
+                width="6"
+                height="6"
+                rx="1"
+                fill="#b9574b"
+              />
+              <path d={`M${x} 155v5`} stroke="#d5c19d" strokeWidth="2" />
+            </g>
+          ))}
+        </g>
+        {scarfBreeze && (
+          <g className="scarf-wind" aria-hidden="true">
+            <path d="M108 246q-13-7-25 1M112 256q-12-4-22 2M107 267q-9-3-16 2" />
+          </g>
+        )}
+        <g className="scarf-cloth" aria-hidden="true">
+          <path
+            d="M69 155Q61 176 58 205L44 454Q56 465 75 459L86 238Q88 193 82 155Z"
+            fill="#b99b78"
+            stroke="#846d57"
+            strokeWidth="1.1"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M78 155Q89 178 94 209L118 455Q106 465 88 459L78 239Q73 193 73 155Z"
+            fill="#c3a17a"
+            stroke="#846d57"
+            strokeWidth="1.1"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M71 156Q68 179 73 210L76 458Q84 465 94 459L88 214Q87 180 82 156Z"
+            fill="#2e8d83"
+            stroke="#1c6e69"
+            strokeWidth="1"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M74 170Q70 205 76 235L79 445"
+            fill="none"
+            stroke="#7fc2b1"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+            opacity="0.62"
+          />
+          <path
+            d="M53 351L47 451M101 340L113 450"
+            fill="none"
+            stroke="#ddc3a0"
+            strokeWidth="1.3"
+            strokeLinecap="round"
+            opacity="0.7"
+          />
+          <path
+            d="M70 156Q76 166 84 156"
+            fill="none"
+            stroke="#67b7a6"
+            strokeWidth="3"
+            strokeLinecap="round"
+          />
+        </g>
+        <rect
+          className="scarf-focus"
+          x="31"
+          y="137"
+          width="93"
+          height="333"
+          rx="10"
+          fill="none"
+          stroke="#f4d9ad"
+          strokeWidth="2"
+        />
+      </g>
       <g className="photo-line">
         <circle cx="402" cy="191" r="3" fill="#9b805e" />
         <circle cx="790" cy="197" r="3" fill="#9b805e" />
@@ -560,58 +673,6 @@ export default function StudioScene({
         <circle cx="1125" cy="99" r="5" fill="#a88b67" />
       </g>
       <g
-        className={`window-scarf ${scarfBreeze ? "breeze-on" : ""}`}
-        role="button"
-        tabIndex={0}
-        aria-pressed={scarfBreeze}
-        aria-label={
-          scarfBreeze ? "Turn off the scarf breeze" : "Turn on the scarf breeze"
-        }
-        onClick={() => setScarfBreeze(value => !value)}
-        onKeyDown={event => {
-          if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault();
-            setScarfBreeze(value => !value);
-          }
-        }}
-      >
-        <title>
-          A soft scarf on the windowsill; click to toggle a little breeze
-        </title>
-        {scarfBreeze && (
-          <g className="scarf-wind" aria-hidden="true">
-            <path d="M886 445q-14-8-27 0M891 453q-11-4-21 2" />
-          </g>
-        )}
-        <path
-          className="scarf-tail"
-          d="M902 429Q915 437 930 434L947 428Q960 424 973 432L967 449Q953 445 941 451Q922 460 904 449Z"
-          fill="#a65e6c"
-          stroke="#70434f"
-          strokeWidth="1.4"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M906 435Q922 443 939 437L951 433Q961 430 969 436M905 443Q921 451 939 444L952 440Q960 438 966 441"
-          fill="none"
-          stroke="#e6c5a0"
-          strokeWidth="2"
-          opacity=".9"
-          pointerEvents="none"
-        />
-        <rect
-          className="scarf-focus"
-          x="898"
-          y="420"
-          width="82"
-          height="43"
-          rx="8"
-          fill="none"
-          stroke="#f4d9ad"
-          strokeWidth="2"
-        />
-      </g>
-      <g
         className="wall-doodles"
         fill="none"
         stroke="#a89376"
@@ -732,6 +793,44 @@ export default function StudioScene({
             fill="#76525a"
           >
             PERFUME
+          </text>
+          <path
+            d="M246 664Q246 661 250 661H258Q262 661 262 665V688Q262 692 254 692Q246 692 246 688Z"
+            fill="#78958a"
+            stroke="#c2d2ba"
+            strokeWidth="0.8"
+          />
+          <rect x="250" y="654" width="8" height="9" rx="1.5" fill="#c8ad7d" />
+          <rect x="248" y="674" width="12" height="10" rx="1" fill="#e9e1cf" />
+          <text
+            x="254"
+            y="681"
+            textAnchor="middle"
+            fontFamily="DM Sans, sans-serif"
+            fontSize="3.6"
+            letterSpacing=".2"
+            fill="#66746a"
+          >
+            MIST
+          </text>
+          <path
+            d="M273 667Q273 662 278 662H286Q291 662 291 667V689Q291 693 282 693Q273 693 273 689Z"
+            fill="#bd8059"
+            stroke="#e0b48c"
+            strokeWidth="0.8"
+          />
+          <rect x="278" y="654" width="8" height="9" rx="1.5" fill="#d9bd83" />
+          <rect x="276" y="675" width="12" height="9" rx="1" fill="#f0dfc3" />
+          <text
+            x="282"
+            y="681"
+            textAnchor="middle"
+            fontFamily="DM Sans, sans-serif"
+            fontSize="3.1"
+            letterSpacing=".05"
+            fill="#8b6048"
+          >
+            AMBER
           </text>
         </g>
         <g className="drawer-face">

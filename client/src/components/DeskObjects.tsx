@@ -22,7 +22,7 @@ export default function DeskObjects({
   const [motions, setMotions] = React.useState<Record<string, boolean>>({});
   const [knifeOpen, setKnifeOpen] = React.useState(false);
   const [spills, setSpills] = React.useState<
-    Record<"coffee" | "glass", "ready" | "spilling" | "gone">
+    Record<"coffee" | "glass", "ready" | "spilling" | "spilled">
   >({ coffee: "ready", glass: "ready" });
   const motionTimers = React.useRef<Record<string, number>>({});
   const spillTimers = React.useRef<Record<string, number>>({});
@@ -48,7 +48,7 @@ export default function DeskObjects({
       if (spills[objectId] !== "ready") return;
       setSpills(current => ({ ...current, [objectId]: "spilling" }));
       spillTimers.current[objectId] = window.setTimeout(() => {
-        setSpills(current => ({ ...current, [objectId]: "gone" }));
+        setSpills(current => ({ ...current, [objectId]: "spilled" }));
       }, 760);
     } else if (
       ["plant", "pencils", "plush", "paper", "pencil"].includes(objectId)
@@ -72,6 +72,10 @@ export default function DeskObjects({
     role: "button",
     tabIndex: 0,
     "aria-label": label,
+    "aria-disabled":
+      objectId === "coffee" || objectId === "glass"
+        ? spills[objectId] !== "ready"
+        : undefined,
     className: [
       "desk-object",
       motions[objectId] ? "object-motion" : "",
@@ -291,7 +295,7 @@ export default function DeskObjects({
           transform-origin: 0% 50%;
           transition: transform 380ms cubic-bezier(.2,.75,.28,1);
         }
-        .desk-objects .switchblade-blade.is-open { transform: rotate(-78deg); }
+        .desk-objects .switchblade-blade.is-open { transform: rotate(-158deg); }
         .desk-objects .laptop-callout { pointer-events: none; }
         @keyframes desk-rattle {
           0%, 100% { transform: rotate(0deg) translateY(0); }
@@ -306,11 +310,10 @@ export default function DeskObjects({
           72% { transform: translateY(-5px) rotate(-1deg); }
         }
         @keyframes cup-spill {
-          0%, 100% { transform: rotate(0deg) translateY(0); opacity: 1; }
+          0%, 100% { transform: rotate(0deg) translateY(0); }
           24% { transform: rotate(-10deg) translateY(-2px); }
           50% { transform: rotate(12deg) translateY(2px); }
-          76% { transform: rotate(-8deg) translateY(5px); opacity: .82; }
-          99% { opacity: 0; }
+          76% { transform: rotate(-8deg) translateY(5px); }
         }
         @keyframes spill-fade {
           0% { opacity: 0; transform: scale(.55); }
@@ -1067,234 +1070,236 @@ export default function DeskObjects({
         />
       </g>
 
-      {spills.coffee !== "gone" && (
-        <g {...interactive("coffee", "Tip over the coffee cup")}>
-          <title>
-            A warm peach ceramic mug of coffee, with a curl of steam
-          </title>
-          <ellipse
-            cx="925"
-            cy="565"
-            rx="31"
-            ry="6"
-            fill="#654a37"
-            opacity="0.19"
-            filter={paint("soft-shadow")}
-          />
-          <path
-            d="M940 521C963 513 966 548 944 550"
-            fill="none"
-            stroke="#bd947b"
-            strokeWidth="10"
-            strokeLinecap="round"
-          />
-          <path
-            d="M941 521C960 516 962 545 945 547"
-            fill="none"
-            stroke="#f0d3b8"
-            strokeWidth="6"
-            strokeLinecap="round"
-          />
-          <path
-            d="M899 517L902 552Q903 565 922 565Q941 565 944 552L947 517Z"
-            fill={paint("ceramic")}
-            stroke="#ba927a"
-            strokeWidth="0.8"
-          />
-          <path
-            d="M904 525L906 547Q907 555 911 556"
-            fill="none"
-            stroke="#fff0d9"
-            strokeWidth="2"
-            strokeLinecap="round"
-            opacity="0.7"
-          />
-          <ellipse
-            cx="923"
-            cy="517"
-            rx="24"
-            ry="9"
-            fill="#f6dfc8"
-            stroke="#d3b194"
-            strokeWidth="0.8"
-          />
-          <ellipse
-            cx="923"
-            cy="517.6"
-            rx="20"
-            ry="6.3"
-            fill={paint("coffee")}
-          />
-          <path
-            d="M907 516Q917 512 930 514"
-            fill="none"
-            stroke="#be8c5f"
-            strokeWidth="1"
-            opacity="0.75"
-          />
-          <path
-            d="M934 519Q929 522 922 521"
-            fill="none"
-            stroke="#c99e6f"
-            strokeWidth="0.8"
-            opacity="0.6"
-          />
-          <ellipse
-            cx="910"
-            cy="517"
-            rx="1"
-            ry="0.6"
-            fill="#d2a16d"
-            opacity="0.8"
-          />
-          <path
-            d="M907 558Q920 564 936 558"
-            fill="none"
-            stroke="#a97960"
-            strokeWidth="0.8"
-            opacity="0.45"
-          />
-          <path
-            d="M917 503C908 494 922 490 917 480M929 506C938 497 924 492 930 482"
-            fill="none"
-            stroke="#fff1d8"
-            strokeWidth="1.7"
-            strokeLinecap="round"
-            opacity="0.5"
-          />
-          <path
-            d="M924 499C920 493 925 488 923 484"
-            fill="none"
-            stroke="#fff1d8"
-            strokeWidth="0.8"
-            strokeLinecap="round"
-            opacity="0.32"
-          />
-          {spills.coffee === "spilling" && (
-            <g className="spill-splash" aria-hidden="true">
-              <path
-                d="M899 559Q910 551 920 559Q929 567 940 558"
-                fill="none"
-                stroke="#76503a"
-                strokeWidth="4"
-                strokeLinecap="round"
-              />
-              <circle cx="903" cy="551" r="2.2" fill="#755039" />
-              <circle cx="930" cy="550" r="1.6" fill="#80583b" />
-              <circle cx="943" cy="556" r="1.3" fill="#70503a" />
-            </g>
-          )}
-          <rect
-            className="object-focus"
-            x="893"
-            y="477"
-            width="75"
-            height="94"
-            rx="17"
-            fill="none"
-            stroke="#fff1cc"
-            strokeWidth="2"
-          />
-        </g>
-      )}
+      <g
+        {...interactive(
+          "coffee",
+          spills.coffee === "ready"
+            ? "Tip over the coffee cup"
+            : "Coffee cup; spill cleared"
+        )}
+      >
+        <title>A warm peach ceramic mug of coffee, with a curl of steam</title>
+        <ellipse
+          cx="925"
+          cy="565"
+          rx="31"
+          ry="6"
+          fill="#654a37"
+          opacity="0.19"
+          filter={paint("soft-shadow")}
+        />
+        <path
+          d="M940 521C963 513 966 548 944 550"
+          fill="none"
+          stroke="#bd947b"
+          strokeWidth="10"
+          strokeLinecap="round"
+        />
+        <path
+          d="M941 521C960 516 962 545 945 547"
+          fill="none"
+          stroke="#f0d3b8"
+          strokeWidth="6"
+          strokeLinecap="round"
+        />
+        <path
+          d="M899 517L902 552Q903 565 922 565Q941 565 944 552L947 517Z"
+          fill={paint("ceramic")}
+          stroke="#ba927a"
+          strokeWidth="0.8"
+        />
+        <path
+          d="M904 525L906 547Q907 555 911 556"
+          fill="none"
+          stroke="#fff0d9"
+          strokeWidth="2"
+          strokeLinecap="round"
+          opacity="0.7"
+        />
+        <ellipse
+          cx="923"
+          cy="517"
+          rx="24"
+          ry="9"
+          fill="#f6dfc8"
+          stroke="#d3b194"
+          strokeWidth="0.8"
+        />
+        <ellipse cx="923" cy="517.6" rx="20" ry="6.3" fill={paint("coffee")} />
+        <path
+          d="M907 516Q917 512 930 514"
+          fill="none"
+          stroke="#be8c5f"
+          strokeWidth="1"
+          opacity="0.75"
+        />
+        <path
+          d="M934 519Q929 522 922 521"
+          fill="none"
+          stroke="#c99e6f"
+          strokeWidth="0.8"
+          opacity="0.6"
+        />
+        <ellipse
+          cx="910"
+          cy="517"
+          rx="1"
+          ry="0.6"
+          fill="#d2a16d"
+          opacity="0.8"
+        />
+        <path
+          d="M907 558Q920 564 936 558"
+          fill="none"
+          stroke="#a97960"
+          strokeWidth="0.8"
+          opacity="0.45"
+        />
+        <path
+          d="M917 503C908 494 922 490 917 480M929 506C938 497 924 492 930 482"
+          fill="none"
+          stroke="#fff1d8"
+          strokeWidth="1.7"
+          strokeLinecap="round"
+          opacity="0.5"
+        />
+        <path
+          d="M924 499C920 493 925 488 923 484"
+          fill="none"
+          stroke="#fff1d8"
+          strokeWidth="0.8"
+          strokeLinecap="round"
+          opacity="0.32"
+        />
+        {spills.coffee === "spilling" && (
+          <g className="spill-splash" aria-hidden="true">
+            <path
+              d="M899 559Q910 551 920 559Q929 567 940 558"
+              fill="none"
+              stroke="#76503a"
+              strokeWidth="4"
+              strokeLinecap="round"
+            />
+            <circle cx="903" cy="551" r="2.2" fill="#755039" />
+            <circle cx="930" cy="550" r="1.6" fill="#80583b" />
+            <circle cx="943" cy="556" r="1.3" fill="#70503a" />
+          </g>
+        )}
+        <rect
+          className="object-focus"
+          x="893"
+          y="477"
+          width="75"
+          height="94"
+          rx="17"
+          fill="none"
+          stroke="#fff1cc"
+          strokeWidth="2"
+        />
+      </g>
 
-      {spills.glass !== "gone" && (
-        <g {...interactive("glass", "Tip over the water glass")}>
-          <title>A clear little tumbler, half full of cool water</title>
-          <ellipse
-            cx="990"
-            cy="572"
-            rx="21"
-            ry="4.8"
-            fill="#666348"
-            opacity="0.13"
-            filter={paint("soft-shadow")}
-          />
-          <ellipse
-            cx="990"
-            cy="571"
-            rx="13"
-            ry="3.5"
-            fill="#b9d7cd"
-            opacity="0.2"
-          />
-          <path
-            d="M975 527L979 566Q980 572 990 572Q1001 572 1002 566L1005 527Z"
-            fill={paint("glass")}
-            stroke="#d1dfcf"
-            strokeWidth="0.8"
-          />
-          <path
-            d="M977 543L979.5 566Q990 573 1001.5 566L1003 543Z"
-            fill={paint("water")}
-          />
-          <ellipse
-            cx="990"
-            cy="543"
-            rx="13"
-            ry="4.1"
-            fill="#c1dfd7"
-            fillOpacity="0.36"
-            stroke="#dfede0"
-            strokeWidth="0.65"
-          />
-          <ellipse
-            cx="990"
-            cy="527"
-            rx="15"
-            ry="4.7"
-            fill="#eff6e4"
-            fillOpacity="0.12"
-            stroke="#ebf0de"
-            strokeWidth="1.1"
-          />
-          <path
-            d="M978 528L981 563M1001 531L999 561"
-            stroke="#fffbea"
-            strokeWidth="1.4"
-            strokeLinecap="round"
-            opacity="0.72"
-          />
-          <path
-            d="M981 567Q990 571 999 566"
-            fill="none"
-            stroke="#edf5e5"
-            strokeWidth="1.2"
-            opacity="0.8"
-          />
-          <path
-            d="M982 525Q990 523 998 526"
-            fill="none"
-            stroke="#fffced"
-            strokeWidth="0.8"
-          />
-          {spills.glass === "spilling" && (
-            <g className="spill-splash" aria-hidden="true">
-              <path
-                d="M974 568Q983 562 991 569Q998 574 1007 567"
-                fill="none"
-                stroke="#b4d5d0"
-                strokeWidth="3.5"
-                strokeLinecap="round"
-              />
-              <circle cx="980" cy="558" r="1.9" fill="#c5e4df" />
-              <circle cx="1001" cy="557" r="1.5" fill="#c5e4df" />
-              <circle cx="1008" cy="565" r="1.2" fill="#a7ceca" />
-            </g>
-          )}
-          <rect
-            className="object-focus"
-            x="969"
-            y="516"
-            width="42"
-            height="63"
-            rx="10"
-            fill="none"
-            stroke="#fff1cc"
-            strokeWidth="2"
-          />
-        </g>
-      )}
+      <g
+        {...interactive(
+          "glass",
+          spills.glass === "ready"
+            ? "Tip over the water glass"
+            : "Water glass; spill cleared"
+        )}
+      >
+        <title>A clear little tumbler, half full of cool water</title>
+        <ellipse
+          cx="990"
+          cy="572"
+          rx="21"
+          ry="4.8"
+          fill="#666348"
+          opacity="0.13"
+          filter={paint("soft-shadow")}
+        />
+        <ellipse
+          cx="990"
+          cy="571"
+          rx="13"
+          ry="3.5"
+          fill="#b9d7cd"
+          opacity="0.2"
+        />
+        <path
+          d="M975 527L979 566Q980 572 990 572Q1001 572 1002 566L1005 527Z"
+          fill={paint("glass")}
+          stroke="#d1dfcf"
+          strokeWidth="0.8"
+        />
+        <path
+          d="M977 543L979.5 566Q990 573 1001.5 566L1003 543Z"
+          fill={paint("water")}
+        />
+        <ellipse
+          cx="990"
+          cy="543"
+          rx="13"
+          ry="4.1"
+          fill="#c1dfd7"
+          fillOpacity="0.36"
+          stroke="#dfede0"
+          strokeWidth="0.65"
+        />
+        <ellipse
+          cx="990"
+          cy="527"
+          rx="15"
+          ry="4.7"
+          fill="#eff6e4"
+          fillOpacity="0.12"
+          stroke="#ebf0de"
+          strokeWidth="1.1"
+        />
+        <path
+          d="M978 528L981 563M1001 531L999 561"
+          stroke="#fffbea"
+          strokeWidth="1.4"
+          strokeLinecap="round"
+          opacity="0.72"
+        />
+        <path
+          d="M981 567Q990 571 999 566"
+          fill="none"
+          stroke="#edf5e5"
+          strokeWidth="1.2"
+          opacity="0.8"
+        />
+        <path
+          d="M982 525Q990 523 998 526"
+          fill="none"
+          stroke="#fffced"
+          strokeWidth="0.8"
+        />
+        {spills.glass === "spilling" && (
+          <g className="spill-splash" aria-hidden="true">
+            <path
+              d="M974 568Q983 562 991 569Q998 574 1007 567"
+              fill="none"
+              stroke="#b4d5d0"
+              strokeWidth="3.5"
+              strokeLinecap="round"
+            />
+            <circle cx="980" cy="558" r="1.9" fill="#c5e4df" />
+            <circle cx="1001" cy="557" r="1.5" fill="#c5e4df" />
+            <circle cx="1008" cy="565" r="1.2" fill="#a7ceca" />
+          </g>
+        )}
+        <rect
+          className="object-focus"
+          x="969"
+          y="516"
+          width="42"
+          height="63"
+          rx="10"
+          fill="none"
+          stroke="#fff1cc"
+          strokeWidth="2"
+        />
+      </g>
 
       <g
         {...interactive(
@@ -1543,52 +1548,81 @@ export default function DeskObjects({
         )}
       >
         <title>
-          A small black switchblade that opens and closes when tapped
+          A detailed black tactical folding knife that opens and closes when
+          tapped
         </title>
         <ellipse
-          cx="713"
-          cy="610"
-          rx="25"
+          cx="764"
+          cy="612"
+          rx="50"
           ry="4"
           fill="#44352f"
           opacity="0.2"
           filter={paint("soft-shadow")}
         />
-        <g transform="translate(687 598)">
+        <g transform="translate(728 596)">
           <path
-            d="M4 0L46 1Q52 2 52 7L50 10L7 12Q2 11 1 7L1 4Z"
-            fill="#111316"
-            stroke="#313438"
-            strokeWidth="1"
+            d="M13 1L68 2Q74 3 75 8L74 12Q73 16 67 16L18 17Q11 17 9 12L8 8Q8 4 13 1Z"
+            fill="#131518"
+            stroke="#45494d"
+            strokeWidth="1.1"
+            strokeLinejoin="round"
           />
           <path
-            d="M7 2L43 2.5"
-            stroke="#555a5b"
+            d="M17 3L65 4Q70 5 70 8L69 12Q68 14 64 14L19 15Q14 14 13 10L13 7Q13 4 17 3Z"
+            fill="#24272b"
+            stroke="#34383c"
+            strokeWidth="0.65"
+          />
+          <path
+            d="M27 5Q42 4 60 6M28 7Q43 6 60 8M28 9Q42 8 59 10M27 11Q42 10 57 12"
+            fill="none"
+            stroke="#141619"
+            strokeWidth="0.75"
+            strokeLinecap="round"
+          />
+          <path
+            d="M65 5Q51 6 43 6Q37 6 36 9L39 12"
+            fill="none"
+            stroke="#73777a"
+            strokeWidth="1.35"
+            strokeLinecap="round"
+          />
+          <circle cx="20" cy="9" r="3" fill="#595e62" stroke="#111316" />
+          <circle cx="20" cy="9" r="1" fill="#c3c5c2" />
+          <circle cx="34" cy="6.5" r="1.45" fill="#777b7d" stroke="#111316" />
+          <circle cx="46" cy="12" r="1.45" fill="#777b7d" stroke="#111316" />
+          <circle cx="58" cy="6.5" r="1.45" fill="#777b7d" stroke="#111316" />
+          <circle
+            cx="69"
+            cy="9"
+            r="2.3"
+            fill="#101214"
+            stroke="#707477"
             strokeWidth="0.8"
-            strokeLinecap="round"
           />
-          <path
-            d="M30 10L43 9.5"
-            stroke="#303439"
-            strokeWidth="1"
-            strokeLinecap="round"
-          />
-          <circle cx="14" cy="6" r="2.5" fill="#6d7170" stroke="#1b1d20" />
-          <circle cx="14" cy="6" r="0.8" fill="#d0c9b8" />
-          <g transform="translate(14 6)" aria-hidden="true">
+          <circle cx="69" cy="9" r="0.75" fill="#9b9d9b" />
+          <g transform="translate(20 9)" aria-hidden="true">
             <g className={`switchblade-blade ${knifeOpen ? "is-open" : ""}`}>
               <path
-                d="M0 -2Q22 -2 38 0L32 3Q17 4 0 2Z"
-                fill="#777d7d"
-                stroke="#25292d"
-                strokeWidth="0.8"
+                d="M0 -3Q17 -4.5 34 -3L43 0L35 2.5Q17 4 0 3Z"
+                fill="#4b5054"
+                stroke="#15181b"
+                strokeWidth="0.9"
                 strokeLinejoin="round"
               />
               <path
-                d="M2 -1Q21 -1 35 0"
+                d="M3 -1.8Q20 -2.7 38 -0.6"
                 fill="none"
-                stroke="#d5d6ce"
-                strokeWidth="0.8"
+                stroke="#a7aaa8"
+                strokeWidth="0.7"
+                strokeLinecap="round"
+              />
+              <path
+                d="M3 1.6L7 2.4M5 0.8L9 1.8"
+                fill="none"
+                stroke="#85898b"
+                strokeWidth="0.65"
                 strokeLinecap="round"
               />
             </g>
@@ -1596,10 +1630,10 @@ export default function DeskObjects({
         </g>
         <rect
           className="object-focus"
-          x="680"
-          y="558"
-          width="66"
-          height="56"
+          x="694"
+          y="566"
+          width="119"
+          height="59"
           rx="11"
           fill="none"
           stroke="#fff1cc"
